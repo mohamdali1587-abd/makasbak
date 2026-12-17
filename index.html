@@ -7,7 +7,7 @@
   <meta name="description" content="نظام بسيط لإدارة المبيعات والمصروفات والمخزون وحساب صافي الربح للمشروعات الصغيرة.">
   <meta name="theme-color" content="#047857">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn btn-dark" href="buy.html" data-i18n="buy">اشترِ مكسبك</a>
+        <a class="btn btn-dark" href="buy.html"><span class="hide-sm" data-i18n="buy">اشترِ مكسبك</span><span class="only-sm" data-i18n="buyShort">اشترِ</span></a>
         <a class="btn btn-primary hide-sm" href="assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx" download data-i18n="excel">ملف Excel</a>
         <button class="btn btn-outline hide-sm" id="export-btn" type="button">
           <i data-icon="download" data-size="16"></i><span data-i18n="export">تصدير البيانات</span>
@@ -56,6 +56,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
