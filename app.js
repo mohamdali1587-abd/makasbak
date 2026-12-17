@@ -51,6 +51,7 @@
   var UI = {
     tagline: ['إدارة مشروعك ببساطة', 'Simple business management'],
     buy: ['اشترِ مكسبك', 'Get MAKASBAK'],
+    buyShort: ['اشترِ', 'Buy'],
     excel: ['ملف Excel', 'Excel kit'],
     export: ['تصدير البيانات', 'Export data'],
     workspace: ['مساحة العمل', 'Workspace'],
@@ -502,7 +503,7 @@
       L('ملخص الأداء المالي بناءً على البيانات التي سجلتها.', 'Performance summary based on your recorded data.'),
       '<button class="btn btn-outline btn-lg" type="button" data-export="1">' + icon('download', 16) + '<span>' + esc(L('تصدير CSV', 'Export CSV')) + '</span></button>'
     ) +
-    '<div class="grid grid-4" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">' +
+    '<div class="grid grid-3">' +
       statCard(L('الإيرادات', 'Revenue'), money(m.revenue), L('إجمالي قيمة المبيعات', 'Total sales value'), 'trending', 'blue') +
       statCard(L('تكلفة البضاعة المباعة', 'Cost of goods sold'), money(m.cogs), L('تكلفة الوحدات المباعة', 'Cost of the units sold'), 'package', 'green') +
       statCard(L('تكاليف البيع المباشرة', 'Direct sale costs'), money(m.direct), L('شحن وتغليف وإعلان', 'Shipping, packaging, marketing'), 'receipt', 'amber') +
