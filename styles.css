@@ -212,7 +212,7 @@ a { color: inherit; text-decoration: none; }
 .stack { display: grid; gap: .75rem; }
 
 /* ---------- stat cards ---------- */
-.stat { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 1rem; box-shadow: var(--shadow); }
+.stat { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 1rem; box-shadow: var(--shadow); }
 .stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
 .stat-label { font-size: .875rem; font-weight: 500; color: var(--muted); }
 .stat-icon { border-radius: .75rem; padding: .5rem; line-height: 0; }
@@ -220,7 +220,7 @@ a { color: inherit; text-decoration: none; }
 .tone-blue { background: var(--blue-soft); color: var(--blue); }
 .tone-amber { background: var(--amber-soft); color: var(--amber); }
 .tone-red { background: var(--rose-soft); color: var(--rose); }
-.stat-value { margin-top: 1rem; font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.stat-value { margin-top: auto; padding-top: 1rem; font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .stat-sub { margin-top: .25rem; font-size: .75rem; color: var(--muted-2); }
 
 /* ---------- forms ---------- */
