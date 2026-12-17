@@ -344,6 +344,9 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
   color: var(--muted-2);
 }
 
+/* grid children must be allowed to shrink, otherwise wide tables push the page sideways */
+.split > *, .split-wide > *, .calc-split > *, .dash-split > *, .grid-2 > * { min-width: 0; }
+
 /* ---------- responsive ---------- */
 @media (min-width: 640px) {
   .header-inner { padding: .75rem 1.25rem; }
