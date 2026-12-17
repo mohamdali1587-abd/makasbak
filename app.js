@@ -8,7 +8,9 @@
     excelPath: 'assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx',
     whatsapp: '201026666802',
     price: 149,
-    trialLimit: 10
+    trialLimit: 10,
+    activationEndpoint: 'https://glvkkbqtgwfezurkbmek.supabase.co/rest/v1/rpc/makasbak_claim_code',
+    anonKey: 'sb_publishable_7h2Oz70ypR9UTmh16rAK0g_Hnt14YfV'
   };
 
   var KEYS = {
@@ -18,79 +20,109 @@
     lang: 'makasbak_lang',
     demo: 'makasbak_demo',
     activation: 'makasbak_activation',
-    salesCount: 'makasbak_sales_recorded'
+    salesCount: 'makasbak_sales_recorded',
+    device: 'makasbak_device'
   };
 
   /* ---------------- trial & activation ----------------
      The app records up to CONFIG.trialLimit sales for free. After that,
      recording is blocked until the buyer enters an activation code.
-     Codes are shipped only as salted hashes, so the list is not readable in
-     the page source. Activation is per device (localStorage), no server. */
-  var CODE_HASHES = [
-    '1umtkq', 'wbxx6b', '1bxsq78', 'wvsb8h', 'd8gxmp', '19dlgrs',
-    '3b2xc5', 's2laym', '1kvgjj2', '8813f0', '1s5mel', 'ltkpd',
-    '1o1faz3', '5txw35', 'mj2nl4', '13dgc95', '1qvwd0g', '16x7qds',
-    '6tpzvj', 'wu7jq2', 'aya9e8', 'f2pqq1', '1muoe4i', '25jrhc',
-    '5haisw', '1riinqc', 'kk0lst', '19govq7', 'yuis7v', '1i5uq9d',
-    '541wi8', '1bk88nu', '12z75oq', '1b84pad', '1hb1zx1', 'n3rkra',
-    '1ywi4hp', '24ehbq', '10uka4z', '17sbpps', '11jhyo', 'unxtzd',
-    'hmit3p', '8hsl4q', '1us2xr4', '1a8o03j', 'j9se7a', '40rduv',
-    '1900kxa', 'n7hvdb', '379qdn', '1tfvh7v', 'zxwryp', 'ii2smm',
-    '1trktkd', '1fx4pjn', '17rl2y4', '2ad6ag', '1rszaoa', '10aqbzw',
-    'si42s', 'ngef8q', '7kz132', 'stc6f5', '1c45gpf', '3dijuk',
-    'sq952l', 'kbfih5', 'j8xxdt', '1bwdoft', '1msml5l', '1ydomk4',
-    '1kax4on', '123mext', '11l7nly', 'hukrhe', 'dabf6t', 't12o32',
-    '1hnf0pu', '7hw0t8', 'd6cvz9', 'f2hog2', '1qz0zxi', 'd9nusj',
-    'tnvt5s', '1yfrsf9', 'ypd80d', '15uvspr', 'j6uxm4', '1vj6y38',
-    '1s1200u', 'wecotj', '12sggpr', '188pxz', '1beknlp', '1lii8bg',
-    '11k6lf4', '1jggt2b', 'iax74p', 'jdclu9', '1n2rhyp', '1uv7rau',
-    '1revm9f', '15mp8n0', 'rjqeav', '1t3r6ys', '16w04wz', '15zx1d',
-    '1gt7ocq', '1xv6ji2', '1siypdd', '105ww6j', 'k44zig', '10tq72r',
-    '1c5jefy', 'ignfwd', 'rbvaf9', 'yazobl', 'ergjdp', '1hbeork',
-    '1qss503', 'on1hpb', '1rxs5qz', 'qudnbx', 'wcklua', '4m64au',
-    '2dfjv3', '17fcf95', '19gcg', 'q1lpy3', '2dwx2o', 'nekm8a',
-    '1i8h5mi', '1f1ixoo', '1hcf02s', '175vsuw', 'jvsgch', '1q174a6',
-    'j2ijr2', 'bfjbyz', '1e7spne', 'bc0khw', 'a60wfk', '1icyd1n',
-    '1oucj7k', '16k0f1t', 'x956e4', 'crsh03', '1b43fvq', 'e0ahwv',
-    '59fqai', '1x2jcle', 'drmq9y', 'i5g8jr', '124vgy0', '1tiichl',
-    '11r5ym9', 'x7a0l1', '17f9wf1', 'bwng7j', '1rlvwfe', 'nmq1ab',
-    '1ve4xf8', '1ersiwt', 'cpjrr', 'bl6ha1', '9nvn3e', '140mjvd',
-    '9pig21', '1vqin77', '1ekmaku', '1o5ith5', '18jqgaf', 'dccuaj',
-    '1ah21x8', 'q99goz', '1jgj08p', '1e4k3bo', '3bt8u9', 'onblcf',
-    'wncxuy', '10keqxs', 'e52m8t', 'gy1e40', '1jc6t93', '1glrpt7',
-    '15tfj8b', '1ko8ex2', 'forjn0', '1cw9zhp', '9cca01', '1q3hwry',
-    'wfvt06', 'gloi70', 'r8kglu', '1yn6l4t', 'exdst', '1jer6ev',
-    'qy2e36', '18ncrps'
-  ];
+     The code is checked by the server, one code to one device: the page
+     ships no code list at all, only a SHA-256 of the typed code is sent. */
+  var DEVICE_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
-  function fnv1a(str) {
-    var h = 0x811c9dc5;
-    for (var i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
-    return h >>> 0;
+  function normalizeCode(raw) {
+    return String(raw == null ? '' : raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
 
-  function codeHash(raw) {
-    var c = String(raw == null ? '' : raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (c.length < 8) return '';
-    var h = fnv1a('MK1|' + c + '|makasbak');
-    for (var i = 0; i < 3; i++) h = fnv1a(h.toString(36) + '|' + c + '|' + i);
-    return h.toString(36);
+  function deviceId() {
+    var saved = read(KEYS.device, null);
+    if (typeof saved === 'string' && DEVICE_RE.test(saved)) return saved;
+    var out = '';
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    } else {
+      for (var j = 0; j < 32; j++) out += Math.floor(Math.random() * 16).toString(16);
+    }
+    write(KEYS.device, out);
+    return out;
   }
 
-  var trial = { activated: false, count: 0, used: [], at: null };
+  function deviceLabel() {
+    var ua = navigator.userAgent || '';
+    var os = /Android/i.test(ua) ? 'Android'
+      : /iPhone|iPad|iPod/i.test(ua) ? 'iOS'
+      : /Windows/i.test(ua) ? 'Windows'
+      : /Mac OS X/i.test(ua) ? 'macOS'
+      : /Linux/i.test(ua) ? 'Linux' : 'Other';
+    var br = /Edg\//i.test(ua) ? 'Edge'
+      : /OPR\//i.test(ua) ? 'Opera'
+      : /Firefox\//i.test(ua) ? 'Firefox'
+      : /Chrome\//i.test(ua) ? 'Chrome'
+      : /Safari\//i.test(ua) ? 'Safari' : 'Browser';
+    return os + ' ' + br;
+  }
+
+  function sha256Hex(text) {
+    var subtle = window.crypto && window.crypto.subtle;
+    if (!subtle || !subtle.digest) return Promise.reject(new Error('no-crypto'));
+    var bytes = new TextEncoder().encode(text);
+    return subtle.digest('SHA-256', bytes).then(function (buf) {
+      var b = new Uint8Array(buf), out = '';
+      for (var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+      return out;
+    });
+  }
+
+  function claimCode(norm) {
+    var body = { p_code_hash: '', p_device: deviceId(), p_platform: deviceLabel() };
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 12000);
+    return sha256Hex(norm).then(function (hash) {
+      body.p_code_hash = hash;
+      return fetch(CONFIG.activationEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': CONFIG.anonKey,
+          'Authorization': 'Bearer ' + CONFIG.anonKey
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('http-' + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = (data && typeof data.length === 'number' && data.length) ? data[0] : data;
+      if (out && out.ok) return { ok: true, reason: out.reason || 'activated', codeNo: out.code_no || null };
+      return { ok: false, reason: (out && out.reason) || 'invalid' };
+    }).catch(function (err) {
+      clearTimeout(timer);
+      if (err && err.message === 'no-crypto') return { ok: false, reason: 'nocrypto' };
+      if (err && err.name === 'AbortError') return { ok: false, reason: 'timeout' };
+      return { ok: false, reason: 'offline' };
+    });
+  }
+
+  var trial = { activated: false, count: 0, used: [], at: null, codeNo: null };
 
   function loadTrial(salesLength, seededNow) {
     var saved = read(KEYS.activation, null);
     trial.activated = !!(saved && saved.active);
     trial.used = (saved && saved.used) ? saved.used : [];
     trial.at = (saved && saved.at) ? saved.at : null;
+    trial.codeNo = (saved && saved.code) ? saved.code : null;
     var count = read(KEYS.salesCount, null);
     if (typeof count === 'number' && isFinite(count)) trial.count = count;
     else trial.count = seededNow ? 0 : (salesLength || 0);
   }
 
   function saveTrial() {
-    write(KEYS.activation, { active: trial.activated, used: trial.used, at: trial.at });
+    write(KEYS.activation, { active: trial.activated, used: trial.used, at: trial.at, code: trial.codeNo || null });
     write(KEYS.salesCount, trial.count);
   }
 
@@ -106,16 +138,29 @@
   }
 
   function activate(raw) {
-    var code = String(raw == null ? '' : raw);
-    var norm = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (norm.length < 8) return { ok: false, reason: 'bad' };
-    if (trial.used.indexOf(norm) !== -1) return { ok: false, reason: 'used' };
-    if (CODE_HASHES.indexOf(codeHash(norm)) === -1) return { ok: false, reason: 'bad' };
-    trial.activated = true;
-    trial.at = today();
-    trial.used = trial.used.concat([norm]);
-    saveTrial();
-    return { ok: true };
+    var norm = normalizeCode(raw);
+    if (norm.length < 8) return Promise.resolve({ ok: false, reason: 'bad' });
+    return claimCode(norm).then(function (result) {
+      if (!result.ok) return result;
+      trial.activated = true;
+      trial.at = today();
+      trial.codeNo = result.codeNo;
+      saveTrial();
+      return result;
+    });
+  }
+
+  function activationError(reason) {
+    if (reason === 'used') return L('الكود ده متسجل على جهاز تاني. لو غيرت الموبايل أو مسحت بيانات المتصفح، كلّمنا على واتساب ونفعّلهالك من جديد.',
+      'This code is registered to another device. If you changed phone or cleared your browser data, message us on WhatsApp and we will activate it again.');
+    if (reason === 'throttled') return L('محاولات كتير غلط. استنى ١٠ دقايق وجرب تاني.',
+      'Too many attempts. Wait 10 minutes and try again.');
+    if (reason === 'offline' || reason === 'timeout') return L('مش قادر أوصل للسيرفر. التفعيل محتاج إنترنت أول مرة.',
+      'Cannot reach the server. Activation needs internet the first time.');
+    if (reason === 'nocrypto') return L('المتصفح ده قديم. افتح التطبيق من لينك https أو من متصفح أحدث.',
+      'This browser is too old. Open the app over https or from a newer browser.');
+    return L('الكود مش صح. راجع الكود أو ابعتلنا على واتساب.',
+      'That code is not valid. Check it or message us on WhatsApp.');
   }
 
   function waLink() {
@@ -179,21 +224,28 @@
     if (!form) return;
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (form.getAttribute('data-busy') === '1') return;
+      form.setAttribute('data-busy', '1');
       var input = form.elements.code;
-      var result = activate(input.value);
-      if (!result.ok) {
-        if (errEl) {
-          errEl.hidden = false;
-          errEl.textContent = result.reason === 'used'
-            ? L('الكود ده مستخدم قبل كده على الجهاز ده.', 'This code was already used on this device.')
-            : L('الكود مش صح. راجع الكود أو ابعتلنا على واتساب.', 'That code is not valid. Check it or message us on WhatsApp.');
+      var button = form.querySelector('button[type="submit"]');
+      var buttonLabel = button ? button.textContent : '';
+      if (errEl) errEl.hidden = true;
+      if (button) { button.disabled = true; button.textContent = L('بيتحقق...', 'Checking...'); }
+      activate(input.value).then(function (result) {
+        form.removeAttribute('data-busy');
+        if (button) { button.disabled = false; button.textContent = buttonLabel; }
+        if (!result.ok) {
+          if (errEl) {
+            errEl.hidden = false;
+            errEl.textContent = activationError(result.reason);
+          }
+          if (input.select) input.select();
+          return;
         }
-        if (input.select) input.select();
-        return;
-      }
-      closeActivation();
-      render();
-      toast(L('تم التفعيل. مبيعات غير محدودة على الجهاز ده.', 'Activated. Unlimited sales on this device.'));
+        closeActivation();
+        render();
+        toast(L('تم التفعيل. مبيعات غير محدودة على الجهاز ده.', 'Activated. Unlimited sales on this device.'));
+      });
     });
   }
 
