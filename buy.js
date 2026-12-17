@@ -10,8 +10,8 @@
     product: 'MAKASBAK – مكسبك',
     /* Fill these two before sharing the page publicly. While empty, the page
        shows a marked placeholder and sends the buyer to WhatsApp instead. */
-    vodafoneCash: '',
-    instapay: ''
+    vodafoneCash: '01090799690',
+    instapay: '01090799690'
   };
 
   var I18N = {
