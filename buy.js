@@ -46,10 +46,23 @@
     f3: ['حاسبة تسعير وربح', 'Pricing and profit calculator'],
     f4: ['تقارير وتصدير CSV', 'Reports and CSV export'],
     f5: ['تطبيق ويب + ملف Excel', 'Web app + Excel companion'],
-    f6: ['سعر إطلاق لمرة واحدة', 'One-time launch price']
+    f6: ['سعر إطلاق لمرة واحدة', 'One-time launch price'],
+    f7: ['تجربة 10 عمليات بيع قبل الدفع', 'Free trial of 10 sales before you pay'],
+    shotsEyebrow: ['من داخل البرنامج', 'INSIDE THE APP'],
+    shotsTitle: ['شوف البرنامج نفسه، مش كلام عنه', 'See the app itself, not a description'],
+    shotsSub: ['صور حقيقية من التطبيق ببيانات مشروع تجاري: منتجات ومخزون، مبيعات، مصروفات، وحسابات الربح. اسحب لليسار تشوف الباقي.',
+      'Real screenshots of the app with a working shop\u2019s data: products and stock, sales, expenses and profit figures. Swipe to see the rest.'],
+    shot1: ['الرئيسية', 'Dashboard'],
+    shot2: ['المنتجات والمخزون', 'Products & stock'],
+    shot3: ['تسجيل المبيعات', 'Record sales'],
+    shot4: ['حاسبة التسعير', 'Price calculator'],
+    shot5: ['التقارير', 'Reports'],
+    shot6: ['النسخة الإنجليزية', 'English view'],
+    shotsNote: ['التجربة 10 عمليات بيع كاملة. بعدها كود تفعيل واحد يفتح البرنامج على جهازك بلا حدود.',
+      'The trial covers 10 full sales. After that, one activation code unlocks the app on your device.']
   };
 
-  var FEATURES = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+  var FEATURES = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];
   var lang = 'ar';
 
   function L(ar, en) { return lang === 'ar' ? ar : en; }

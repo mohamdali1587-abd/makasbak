@@ -53,7 +53,18 @@
     .back{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.5rem;font-size:.85rem;color:var(--em)}
     .foot{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;font-size:.75rem;color:#64748b;display:flex;flex-direction:column;gap:.4rem}
     .langbtn{background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:.6rem;color:#e2e8f0;padding:.35rem .7rem;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+    .shots{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:2rem}
+    .shots h2{margin:.5rem 0 0;font-size:1.45rem;line-height:1.25;font-weight:900}
+    .shots-sub{margin:.5rem 0 0;max-width:36rem;font-size:.85rem;color:#94a3b8}
+    .shot-strip{margin-top:1.25rem;display:flex;gap:.85rem;overflow-x:auto;padding-bottom:.9rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .shot{margin:0;flex:0 0 auto;scroll-snap-align:start}
+    .shot img{display:block;height:360px;width:auto;border-radius:.85rem;border:1px solid rgba(255,255,255,.12);background:#0b1220;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+    .shot figcaption{margin-top:.5rem;font-size:.72rem;color:#94a3b8;text-align:center}
+    .shot-strip::-webkit-scrollbar{height:6px}
+    .shot-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}
+    .shots-note{margin:.4rem 0 0;font-size:.75rem;color:#64748b}
     @media(min-width:900px){
+      .shot img{height:430px}
       .grid{grid-template-columns:1fr 420px;align-items:start}
       h1{font-size:3rem}
       .foot{flex-direction:row;justify-content:space-between}
@@ -126,6 +137,21 @@
         <a class="back" href="index.html"><span data-i18n="back">رجوع للتطبيق</span> ←</a>
       </section>
     </div>
+
+    <section class="shots">
+      <p class="eyebrow" data-i18n="shotsEyebrow">من داخل البرنامج</p>
+      <h2 data-i18n="shotsTitle">شوف البرنامج نفسه، مش كلام عنه</h2>
+      <p class="shots-sub" data-i18n="shotsSub">صور حقيقية من التطبيق ببيانات مشروع تجاري: منتجات ومخزون، مبيعات، مصروفات، وحسابات الربح. اسحب لليسار تشوف الباقي.</p>
+      <div class="shot-strip">
+        <figure class="shot"><img src="assets/shots/01-dashboard.png" alt="لوحة تحكم مكسبك" loading="lazy" width="600" height="900"><figcaption data-i18n="shot1">الرئيسية</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/02-products.png" alt="المنتجات والمخزون" loading="lazy" width="600" height="900"><figcaption data-i18n="shot2">المنتجات والمخزون</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/03-sales.png" alt="تسجيل المبيعات" loading="lazy" width="600" height="900"><figcaption data-i18n="shot3">تسجيل المبيعات</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/04-calculator.png" alt="حاسبة التسعير" loading="lazy" width="600" height="900"><figcaption data-i18n="shot4">حاسبة التسعير</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/05-reports.png" alt="التقارير" loading="lazy" width="600" height="1200"><figcaption data-i18n="shot5">التقارير</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/06-english.png" alt="النسخة الإنجليزية" loading="lazy" width="600" height="900"><figcaption data-i18n="shot6">النسخة الإنجليزية</figcaption></figure>
+      </div>
+      <p class="shots-note" data-i18n="shotsNote">التجربة 10 عمليات بيع كاملة. بعدها كود تفعيل واحد يفتح البرنامج على جهازك بلا حدود.</p>
+    </section>
 
     <footer class="foot">
       <span>© 2026 MAKASBAK</span>
