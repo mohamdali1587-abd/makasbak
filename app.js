@@ -7,7 +7,8 @@
   var CONFIG = {
     excelPath: 'assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx',
     whatsapp: '201026666802',
-    price: 149
+    price: 149,
+    trialLimit: 10
   };
 
   var KEYS = {
@@ -15,8 +16,217 @@
     sales: 'makasbak_sales',
     expenses: 'makasbak_expenses',
     lang: 'makasbak_lang',
-    demo: 'makasbak_demo'
+    demo: 'makasbak_demo',
+    activation: 'makasbak_activation',
+    salesCount: 'makasbak_sales_recorded'
   };
+
+  /* ---------------- trial & activation ----------------
+     The app records up to CONFIG.trialLimit sales for free. After that,
+     recording is blocked until the buyer enters an activation code.
+     Codes are shipped only as salted hashes, so the list is not readable in
+     the page source. Activation is per device (localStorage), no server. */
+  var CODE_HASHES = [
+    '1umtkq', 'wbxx6b', '1bxsq78', 'wvsb8h', 'd8gxmp', '19dlgrs',
+    '3b2xc5', 's2laym', '1kvgjj2', '8813f0', '1s5mel', 'ltkpd',
+    '1o1faz3', '5txw35', 'mj2nl4', '13dgc95', '1qvwd0g', '16x7qds',
+    '6tpzvj', 'wu7jq2', 'aya9e8', 'f2pqq1', '1muoe4i', '25jrhc',
+    '5haisw', '1riinqc', 'kk0lst', '19govq7', 'yuis7v', '1i5uq9d',
+    '541wi8', '1bk88nu', '12z75oq', '1b84pad', '1hb1zx1', 'n3rkra',
+    '1ywi4hp', '24ehbq', '10uka4z', '17sbpps', '11jhyo', 'unxtzd',
+    'hmit3p', '8hsl4q', '1us2xr4', '1a8o03j', 'j9se7a', '40rduv',
+    '1900kxa', 'n7hvdb', '379qdn', '1tfvh7v', 'zxwryp', 'ii2smm',
+    '1trktkd', '1fx4pjn', '17rl2y4', '2ad6ag', '1rszaoa', '10aqbzw',
+    'si42s', 'ngef8q', '7kz132', 'stc6f5', '1c45gpf', '3dijuk',
+    'sq952l', 'kbfih5', 'j8xxdt', '1bwdoft', '1msml5l', '1ydomk4',
+    '1kax4on', '123mext', '11l7nly', 'hukrhe', 'dabf6t', 't12o32',
+    '1hnf0pu', '7hw0t8', 'd6cvz9', 'f2hog2', '1qz0zxi', 'd9nusj',
+    'tnvt5s', '1yfrsf9', 'ypd80d', '15uvspr', 'j6uxm4', '1vj6y38',
+    '1s1200u', 'wecotj', '12sggpr', '188pxz', '1beknlp', '1lii8bg',
+    '11k6lf4', '1jggt2b', 'iax74p', 'jdclu9', '1n2rhyp', '1uv7rau',
+    '1revm9f', '15mp8n0', 'rjqeav', '1t3r6ys', '16w04wz', '15zx1d',
+    '1gt7ocq', '1xv6ji2', '1siypdd', '105ww6j', 'k44zig', '10tq72r',
+    '1c5jefy', 'ignfwd', 'rbvaf9', 'yazobl', 'ergjdp', '1hbeork',
+    '1qss503', 'on1hpb', '1rxs5qz', 'qudnbx', 'wcklua', '4m64au',
+    '2dfjv3', '17fcf95', '19gcg', 'q1lpy3', '2dwx2o', 'nekm8a',
+    '1i8h5mi', '1f1ixoo', '1hcf02s', '175vsuw', 'jvsgch', '1q174a6',
+    'j2ijr2', 'bfjbyz', '1e7spne', 'bc0khw', 'a60wfk', '1icyd1n',
+    '1oucj7k', '16k0f1t', 'x956e4', 'crsh03', '1b43fvq', 'e0ahwv',
+    '59fqai', '1x2jcle', 'drmq9y', 'i5g8jr', '124vgy0', '1tiichl',
+    '11r5ym9', 'x7a0l1', '17f9wf1', 'bwng7j', '1rlvwfe', 'nmq1ab',
+    '1ve4xf8', '1ersiwt', 'cpjrr', 'bl6ha1', '9nvn3e', '140mjvd',
+    '9pig21', '1vqin77', '1ekmaku', '1o5ith5', '18jqgaf', 'dccuaj',
+    '1ah21x8', 'q99goz', '1jgj08p', '1e4k3bo', '3bt8u9', 'onblcf',
+    'wncxuy', '10keqxs', 'e52m8t', 'gy1e40', '1jc6t93', '1glrpt7',
+    '15tfj8b', '1ko8ex2', 'forjn0', '1cw9zhp', '9cca01', '1q3hwry',
+    'wfvt06', 'gloi70', 'r8kglu', '1yn6l4t', 'exdst', '1jer6ev',
+    'qy2e36', '18ncrps'
+  ];
+
+  function fnv1a(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
+    return h >>> 0;
+  }
+
+  function codeHash(raw) {
+    var c = String(raw == null ? '' : raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length < 8) return '';
+    var h = fnv1a('MK1|' + c + '|makasbak');
+    for (var i = 0; i < 3; i++) h = fnv1a(h.toString(36) + '|' + c + '|' + i);
+    return h.toString(36);
+  }
+
+  var trial = { activated: false, count: 0, used: [], at: null };
+
+  function loadTrial(salesLength, seededNow) {
+    var saved = read(KEYS.activation, null);
+    trial.activated = !!(saved && saved.active);
+    trial.used = (saved && saved.used) ? saved.used : [];
+    trial.at = (saved && saved.at) ? saved.at : null;
+    var count = read(KEYS.salesCount, null);
+    if (typeof count === 'number' && isFinite(count)) trial.count = count;
+    else trial.count = seededNow ? 0 : (salesLength || 0);
+  }
+
+  function saveTrial() {
+    write(KEYS.activation, { active: trial.activated, used: trial.used, at: trial.at });
+    write(KEYS.salesCount, trial.count);
+  }
+
+  function trialLimit() { return CONFIG.trialLimit; }
+  function trialUsed() { return Math.min(trial.count, trialLimit()); }
+  function salesLeft() { return Math.max(0, trialLimit() - trial.count); }
+  function canRecordSale() { return trial.activated || trial.count < trialLimit(); }
+
+  function trialLabel() {
+    if (trial.activated) return L('النسخة مفعّلة — مبيعات غير محدودة', 'Activated — unlimited sales');
+    return L('التجربة: ' + trialUsed() + ' من ' + trialLimit() + ' عمليات بيع',
+      'Trial: ' + trialUsed() + ' of ' + trialLimit() + ' sales');
+  }
+
+  function activate(raw) {
+    var code = String(raw == null ? '' : raw);
+    var norm = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (norm.length < 8) return { ok: false, reason: 'bad' };
+    if (trial.used.indexOf(norm) !== -1) return { ok: false, reason: 'used' };
+    if (CODE_HASHES.indexOf(codeHash(norm)) === -1) return { ok: false, reason: 'bad' };
+    trial.activated = true;
+    trial.at = today();
+    trial.used = trial.used.concat([norm]);
+    saveTrial();
+    return { ok: true };
+  }
+
+  function waLink() {
+    var text = L('مرحبًا، محتاج كود تفعيل مكسبك. اسمي: ... ورقم التحويل: ...',
+      'Hello, I need a MAKASBAK activation code. My name: ... Transfer reference: ...');
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text);
+  }
+
+  function renderTrial() {
+    var pill = document.getElementById('trial-pill');
+    if (pill) {
+      pill.textContent = trial.activated
+        ? L('مفعّل', 'Activated')
+        : L('التجربة ' + trialUsed() + '/' + trialLimit(), 'Trial ' + trialUsed() + '/' + trialLimit());
+      pill.className = 'trial-pill' + (trial.activated ? ' is-on' : (salesLeft() === 0 ? ' is-full' : ''));
+      pill.setAttribute('aria-label', trialLabel());
+    }
+    var body = document.getElementById('trial-body');
+    if (!body) return;
+    if (trial.activated) {
+      body.innerHTML = '<p class="trial-ok">' + icon('check', 14) + '<span>' +
+        esc(L('النسخة مفعّلة — مبيعات غير محدودة على هذا الجهاز.', 'Activated — unlimited sales on this device.')) + '</span></p>';
+      return;
+    }
+    var fill = Math.round(trialUsed() / trialLimit() * 100);
+    var note = salesLeft() === 0
+      ? L('التجربة خلصت. فعّل النسخة بكود عشان تسجل مبيعات جديدة — كل بياناتك زي ما هي.',
+        'The trial is finished. Activate with your code to record new sales — all your data stays as it is.')
+      : L('باقي ' + salesLeft() + ' عمليات على التجربة. بعدها التطبيق يطلب كود تفعيل، وبياناتك تفضل زي ما هي.',
+        salesLeft() + ' sales left in the trial. After that the app asks for an activation code; your data stays as it is.');
+    body.innerHTML =
+      '<div class="trial-line">' + esc(trialLabel()) + '</div>' +
+      '<div class="trial-track"><div class="trial-fill' + (salesLeft() === 0 ? ' is-full' : '') + '" style="width:' + fill + '%"></div></div>' +
+      '<p>' + esc(note) + '</p>' +
+      '<button class="btn btn-primary btn-block" type="button" data-activate-open="1">' +
+      esc(L('عندي كود تفعيل', 'I have a code')) + '</button>';
+  }
+
+  function lockCardHtml() {
+    return '<section class="card lock-card" id="sales-lock">' +
+      '<div class="lock-badge">' + icon('lock', 18) + '</div>' +
+      '<h2>' + esc(L('التجربة خلصت: ' + trialLimit() + ' عمليات بيع', 'Trial finished: ' + trialLimit() + ' sales')) + '</h2>' +
+      '<p class="lock-sub">' + esc(L('كل اللي سجلته موجود ومتاح للقراءة والتصدير. عشان تسجل عمليات بيع جديدة، فعّل النسخة بكود التفعيل اللي وصلك على واتساب.',
+        'Everything you recorded is still here to read and export. To record new sales, activate with the code you received on WhatsApp.')) + '</p>' +
+      '<div class="trial-line">' + esc(trialLabel()) + '</div>' +
+      '<div class="trial-track"><div class="trial-fill is-full" style="width:100%"></div></div>' +
+      '<form class="stack lock-form" id="activate-inline" novalidate>' +
+        '<label class="field"><span>' + esc(L('كود التفعيل', 'Activation code')) + '</span>' +
+          '<input name="code" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="MK-XXXX-XXXX"></label>' +
+        '<div class="modal-err" id="activate-inline-err" hidden></div>' +
+        '<button class="btn btn-primary btn-block" type="submit">' + esc(L('تفعيل النسخة', 'Activate')) + '</button>' +
+      '</form>' +
+      '<a class="lock-wa" href="' + waLink() + '" target="_blank" rel="noopener">' + esc(L('محتاج كود؟ كلّمنا على واتساب', 'Need a code? Message us on WhatsApp')) + '</a>' +
+      '<div class="lock-stats">' + esc(L(
+        'بياناتك محفوظة: ' + fmt(state.sales.length) + ' عملية بيع · ' + fmt(state.products.length) + ' منتج · ' + fmt(state.expenses.length) + ' مصروف',
+        'Your data is safe: ' + fmt(state.sales.length) + ' sales · ' + fmt(state.products.length) + ' products · ' + fmt(state.expenses.length) + ' expenses')) + '</div>' +
+      '</section>';
+  }
+
+  function bindActivateForm(form, errEl) {
+    if (!form) return;
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var input = form.elements.code;
+      var result = activate(input.value);
+      if (!result.ok) {
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = result.reason === 'used'
+            ? L('الكود ده مستخدم قبل كده على الجهاز ده.', 'This code was already used on this device.')
+            : L('الكود مش صح. راجع الكود أو ابعتلنا على واتساب.', 'That code is not valid. Check it or message us on WhatsApp.');
+        }
+        if (input.select) input.select();
+        return;
+      }
+      closeActivation();
+      render();
+      toast(L('تم التفعيل. مبيعات غير محدودة على الجهاز ده.', 'Activated. Unlimited sales on this device.'));
+    });
+  }
+
+  function openActivation() {
+    closeActivation();
+    var wrap = document.createElement('div');
+    wrap.id = 'activate-modal';
+    wrap.className = 'modal';
+    wrap.innerHTML =
+      '<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="activate-title">' +
+        '<button class="modal-x" type="button" data-activate-close="1" aria-label="' + esc(L('إغلاق', 'Close')) + '">&times;</button>' +
+        '<div class="lock-badge">' + icon('lock', 18) + '</div>' +
+        '<h2 id="activate-title">' + esc(L('تفعيل نسخة مكسبك', 'Activate MAKASBAK')) + '</h2>' +
+        '<p class="lock-sub">' + esc(L('اكتب كود التفعيل اللي وصلك على واتساب بعد ما بعت الإيصال. الكود بيفتح مبيعات غير محدودة على الجهاز ده.',
+          'Enter the activation code you got on WhatsApp after sending the receipt. It unlocks unlimited sales on this device.')) + '</p>' +
+        '<form class="stack lock-form" id="activate-modal-form" novalidate>' +
+          '<label class="field"><span>' + esc(L('كود التفعيل', 'Activation code')) + '</span>' +
+            '<input name="code" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="MK-XXXX-XXXX"></label>' +
+          '<div class="modal-err" id="activate-modal-err" hidden></div>' +
+          '<button class="btn btn-primary btn-block" type="submit">' + esc(L('تفعيل', 'Activate')) + '</button>' +
+        '</form>' +
+        '<a class="lock-wa" href="' + waLink() + '" target="_blank" rel="noopener">' + esc(L('محتاج كود؟ كلّمنا على واتساب', 'Need a code? Message us on WhatsApp')) + '</a>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    bindActivateForm(document.getElementById('activate-modal-form'), document.getElementById('activate-modal-err'));
+    var input = wrap.querySelector('input[name="code"]');
+    if (input) setTimeout(function () { input.focus(); }, 60);
+  }
+
+  function closeActivation() {
+    var m = document.getElementById('activate-modal');
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+  }
 
   /* ---------------- icons (lucide outlines) ---------------- */
   var ICONS = {
@@ -38,7 +248,8 @@
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     sheet: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
     receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
-    check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
+    check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
   };
 
   function icon(name, size) {
@@ -66,7 +277,8 @@
     navSales: ['المبيعات', 'Sales'],
     navExpenses: ['المصروفات', 'Expenses'],
     navCalculator: ['حاسبة التسعير', 'Price calculator'],
-    navReports: ['التقارير', 'Reports']
+    navReports: ['التقارير', 'Reports'],
+    trialCardTitle: ['نسختك التجريبية', 'Your trial']
   };
 
   var state = { lang: 'ar', tab: 'dashboard', products: [], sales: [], expenses: [], demo: false };
@@ -136,6 +348,7 @@
       state.expenses = read(KEYS.expenses, []);
       state.demo = read(KEYS.demo, 'cleared') === 'seeded';
     }
+    loadTrial(state.sales.length, !seeded);
   }
 
   function saveProducts() { write(KEYS.products, state.products); }
@@ -388,7 +601,7 @@
       L('سجّل كل عملية بيع مع التكاليف المباشرة المرتبطة بها.', 'Record each sale with its direct associated costs.')
     ) +
     '<div class="split-wide">' +
-      '<form class="card" id="sale-form" style="height:fit-content">' +
+      (canRecordSale() ? '<form class="card" id="sale-form" style="height:fit-content">' +
         '<h2 style="margin-bottom:1rem">' + esc(L('عملية بيع جديدة', 'New sale')) + '</h2>' +
         '<div class="stack">' +
           selectField(L('المنتج', 'Product'), 'name="productId"', options) +
@@ -399,9 +612,10 @@
           field(L('الإعلان المخصص للبيع', 'Marketing cost for sale'), 'name="marketing" type="number" step="any" min="0" value="0" inputmode="decimal"') +
           field(L('التاريخ', 'Date'), 'name="date" type="date" value="' + today() + '"') +
           '<div class="preview" id="sale-preview"></div>' +
+          (trial.activated ? '' : '<div class="trial-mini">' + esc(trialLabel()) + '</div>') +
           '<button class="btn btn-primary btn-block" type="submit"' + (state.products.length ? '' : ' disabled') + '>' + esc(L('تسجيل البيع', 'Record sale')) + '</button>' +
         '</div>' +
-      '</form>' +
+      '</form>' : lockCardHtml()) +
       '<section class="card"><h2 style="margin-bottom:1rem">' + esc(L('سجل المبيعات', 'Sales history')) + '</h2>' + history + '</section>' +
     '</div>';
   }
@@ -534,6 +748,7 @@
   function render() {
     applyI18n();
     renderNav();
+    renderTrial();
     var main = document.getElementById('main');
     main.innerHTML = PAGES[state.tab]() +
       '<footer class="site-footer"><span>© 2026 MAKASBAK</span><span>' +
@@ -655,6 +870,7 @@
       });
       saleForm.addEventListener('submit', function (event) {
         event.preventDefault();
+        if (!canRecordSale()) { openActivation(); return; }
         var product = state.products.filter(function (p) { return p.id === saleForm.elements.productId.value; })[0];
         if (!product) return;
         var qty = num(saleForm.elements.qty.value);
@@ -668,6 +884,8 @@
         state.products = state.products.map(function (p) {
           return p.id === product.id ? Object.assign({}, p, { stock: Math.max(0, num(p.stock) - qty) }) : p;
         });
+        trial.count = trial.count + 1;
+        saveTrial();
         saveSales(); saveProducts(); state.demo = false; write(KEYS.demo, 'cleared');
         render(); toast(L('تم تسجيل البيع', 'Sale recorded'));
       });
@@ -689,6 +907,10 @@
         render(); toast(L('تم حفظ المصروف', 'Expense saved'));
       });
     }
+
+    /* activation form inside the blocked sales page */
+    var inlineActivate = document.getElementById('activate-inline');
+    if (inlineActivate) bindActivateForm(inlineActivate, document.getElementById('activate-inline-err'));
 
     /* calculator */
     if (document.getElementById('calc-cost')) {
@@ -729,6 +951,17 @@
     });
 
     document.getElementById('export-btn').addEventListener('click', exportCsv);
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      if (target.closest('[data-activate-open]')) { event.preventDefault(); openActivation(); return; }
+      if (target.closest('[data-activate-close]')) { event.preventDefault(); closeActivation(); return; }
+      if (target.id === 'activate-modal') closeActivation();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeActivation();
+    });
 
     document.getElementById('reset-demo').addEventListener('click', function () {
       if (!confirm(L('مسح كل البيانات والبدء من الصفر؟ لا يمكن التراجع.', 'Clear all data and start from scratch? This cannot be undone.'))) return;
