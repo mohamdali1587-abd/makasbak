@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مكسبك | MAKASBAK – اعرف مكسبك الحقيقي</title>
+  <meta name="description" content="نظام بسيط لإدارة المبيعات والمصروفات والمخزون وحساب صافي الربح للمشروعات الصغيرة.">
+  <meta name="theme-color" content="#047857">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark"><i data-icon="activity" data-size="23"></i></div>
+        <div>
+          <div class="brand-title">MAKASBAK <span>مكسبك</span></div>
+          <div class="brand-sub" data-i18n="tagline">إدارة مشروعك ببساطة</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-dark" href="buy.html" data-i18n="buy">اشترِ مكسبك</a>
+        <a class="btn btn-primary hide-sm" href="assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx" download data-i18n="excel">ملف Excel</a>
+        <button class="btn btn-outline hide-sm" id="export-btn" type="button">
+          <i data-icon="download" data-size="16"></i><span data-i18n="export">تصدير البيانات</span>
+        </button>
+        <button class="btn btn-outline" id="lang-btn" type="button">
+          <i data-icon="globe" data-size="16"></i><span id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-label" data-i18n="workspace">مساحة العمل</div>
+      <nav class="nav" id="nav" aria-label="أقسام التطبيق"></nav>
+
+      <div class="side-card">
+        <div class="side-card-title"><i data-icon="sparkles" data-size="15" style="color:#047857"></i><span data-i18n="demoTitle">نسخة تجريبية</span></div>
+        <p data-i18n="demoText">بياناتك محفوظة على هذا الجهاز. صدّر نسخة احتياطية بانتظام.</p>
+        <button class="btn btn-outline" id="reset-demo" type="button" data-i18n="demoReset">امسح البيانات التجريبية</button>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title"><i data-icon="sheet" data-size="15" style="color:#047857"></i><span data-i18n="kitTitle">ملف Excel المرفق</span></div>
+        <p data-i18n="kitText">نسخة إكسل عربي/إنجليزي بنفس الحسابات، تشتغل من غير إنترنت.</p>
+        <a class="btn-link" href="assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx" download>
+          <i data-icon="download" data-size="14"></i><span data-i18n="kitBtn">تحميل ملف Excel</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
