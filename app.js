@@ -80,9 +80,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  var LRI = '\u2066', PDI = '\u2069';
   var nf = new Intl.NumberFormat('en-EG', { maximumFractionDigits: 2 });
   function fmt(n) { var v = Number(n); return nf.format(isFinite(v) ? v : 0); }
-  function money(n) { return fmt(n) + ' EGP'; }
+  function money(n) { return LRI + fmt(n) + ' EGP' + PDI; }
+  function pct(n) { return LRI + fmt(n) + '%' + PDI; }
   function num(n) { var v = Number(n); return isFinite(v) ? v : 0; }
   function uid() { return Math.random().toString(36).slice(2, 10); }
   function today() { return new Date().toISOString().slice(0, 10); }
@@ -321,7 +323,7 @@
         return '<tr><td><div class="cell-strong">' + esc(p.name) + '</div>' +
           '<div style="font-size:.75rem;color:#94a3b8">' + esc(p.category || '—') + '</div></td>' +
           '<td>' + esc(fmt(p.cost)) + '</td><td>' + esc(fmt(p.price)) + '</td>' +
-          '<td class="' + (mgn >= 0 ? 'profit' : 'low-stock') + '">' + esc(fmt(mgn)) + '%</td>' +
+          '<td class="' + (mgn >= 0 ? 'profit' : 'low-stock') + '">' + esc(pct(mgn)) + '</td>' +
           '<td><span class="' + (num(p.stock) < 5 ? 'low-stock' : 'cell-strong') + '">' + esc(fmt(p.stock)) + '</span></td>' +
           '<td class="text-end"><button class="btn-danger-ghost" type="button" data-del-product="' + esc(p.id) + '" aria-label="' + esc(L('حذف المنتج', 'Delete product')) + '">' + icon('trash', 16) + '</button></td></tr>';
       }).join('') + '</tbody></table></div>';
@@ -597,8 +599,8 @@
       var updateHint = function () {
         var cost = num(productForm.elements.cost.value), price = num(productForm.elements.price.value);
         if (!price) { hint.textContent = L('هامش الربح: —', 'Margin: —'); return; }
-        hint.textContent = L('هامش الربح: ' + fmt(marginOf(cost, price)) + '% · ربح الوحدة ' + fmt(price - cost) + ' جنيه',
-          'Margin: ' + fmt(marginOf(cost, price)) + '% · ' + fmt(price - cost) + ' EGP per unit');
+        hint.textContent = L('هامش الربح: ' + pct(marginOf(cost, price)) + ' · ربح الوحدة ' + money(price - cost),
+          'Margin: ' + pct(marginOf(cost, price)) + ' · ' + money(price - cost) + ' per unit');
       };
       productForm.addEventListener('input', updateHint);
       productForm.addEventListener('submit', function (event) {
@@ -710,8 +712,8 @@
     get('calc-price').textContent = fmt(price);
     get('calc-out-total').textContent = money(total);
     get('calc-out-profit').textContent = money(profit);
-    get('calc-out-margin').textContent = fmt(margin) + '%';
-    get('calc-out-markup').textContent = fmt(markup) + '%';
+    get('calc-out-margin').textContent = pct(margin);
+    get('calc-out-markup').textContent = pct(markup);
   }
 
   /* ---------------- global controls ---------------- */
