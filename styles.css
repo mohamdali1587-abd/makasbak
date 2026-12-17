@@ -64,7 +64,7 @@ a { color: inherit; text-decoration: none; }
   gap: .5rem;
   padding: .75rem 1rem;
 }
-.brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.brand { display: flex; align-items: center; gap: .75rem; min-width: 0; flex: 1 1 auto; }
 .brand-mark {
   display: flex;
   height: 2.75rem;
@@ -77,10 +77,11 @@ a { color: inherit; text-decoration: none; }
   color: #fff;
   box-shadow: var(--shadow);
 }
-.brand-title { font-size: 1.25rem; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+.brand-title { font-size: 1.25rem; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-title span { color: var(--em); }
 .brand-sub { font-size: 11px; color: var(--muted); }
-.header-actions { display: flex; align-items: center; gap: .5rem; }
+.header-actions { display: flex; align-items: center; gap: .5rem; flex: 0 0 auto; }
+.only-sm { display: none; }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -349,6 +350,7 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
 
 /* ---------- responsive ---------- */
 @media (min-width: 640px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .header-inner { padding: .75rem 1.25rem; }
   .page-head { flex-direction: row; align-items: flex-end; }
   .card-head { flex-direction: row; align-items: center; }
@@ -364,6 +366,7 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
 }
 @media (min-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1280px) {
   .split { display: grid; grid-template-columns: 340px 1fr; gap: 1rem; align-items: start; }
@@ -373,6 +376,7 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
 }
 @media (max-width: 639px) {
   .hide-sm { display: none !important; }
+  .only-sm { display: inline; }
   .brand-sub { display: none; }
   .brand-title { font-size: 1.05rem; }
   .brand-mark { height: 2.4rem; width: 2.4rem; }
