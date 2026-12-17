@@ -171,7 +171,7 @@
       '<a class="lock-wa" href="' + waLink() + '" target="_blank" rel="noopener">' + esc(L('محتاج كود؟ كلّمنا على واتساب', 'Need a code? Message us on WhatsApp')) + '</a>' +
       '<div class="lock-stats">' + esc(L(
         'بياناتك محفوظة: ' + fmt(state.sales.length) + ' عملية بيع · ' + fmt(state.products.length) + ' منتج · ' + fmt(state.expenses.length) + ' مصروف',
-        'Your data is safe: ' + fmt(state.sales.length) + ' sales · ' + fmt(state.products.length) + ' products · ' + fmt(state.expenses.length) + ' expenses')) + '</div>' +
+        'Your data is safe: ' + fmt(state.sales.length) + ' sales · ' + fmt(state.products.length) + ' products · ' + fmt(state.expenses.length) + (state.expenses.length === 1 ? ' expense' : ' expenses'))) + '</div>' +
       '</section>';
   }
 
