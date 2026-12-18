@@ -510,6 +510,10 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
   .grid-4 .stat-icon { width: 1.6rem; height: 1.6rem; }
   .grid-4 .stat-icon svg { width: 14px; height: 14px; }
 }
+/* toast clears the bottom tab bar on phones */
+@media (max-width: 639px) {
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
 /* stat cards that open a screen */
 .stat.is-link { cursor: pointer; position: relative; transition: box-shadow .15s, transform .15s; }
 .stat.is-link:active { transform: translateY(1px); }
