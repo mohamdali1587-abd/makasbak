@@ -8,15 +8,16 @@
 <meta property="og:title" content="مكسبك — اعرف مكسبك الحقيقي">
 <meta property="og:description" content="منتجات ومخزون، مبيعات، مصروفات، حاسبة تسعير وتقارير. 149 جنيه دفعة واحدة، وتجربة 10 عمليات بيع.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1A1A1B">
+<meta name="theme-color" content="#020617">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#1A1A1B; --card:#232326; --card2:#2B2B2F; --line:#37373C;
-  --red:#DB2126; --red-dark:#B4171B; --txt:#F4F4F5; --mut:#A2A2AA;
+  --bg:#020617; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07); --line:rgba(255,255,255,.12);
+  --red:#34d399; --red-dark:#047857; --txt:#f8fafc; --mut:#94a3b8; --btn:#047857; --btn-dark:#065f46;
+  --soft:rgba(52,211,153,.07); --soft-line:rgba(52,211,153,.28);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
@@ -34,33 +35,33 @@ h2{font-size:22px;font-weight:900;letter-spacing:-.2px;margin-bottom:6px}
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px;gap:8px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
-.dot{width:26px;height:26px;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(219,33,38,.55)}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--red-dark);box-shadow:0 0 18px rgba(52,211,153,.45)}
 .top-right{display:flex;align-items:center;gap:8px;min-width:0}
 .top span.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .brand{flex:none}
-.langbtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:#E4E4E8;padding:3px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.langbtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:#e2e8f0;padding:3px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
 .langbtn:active{background:var(--card2)}
 /* hero */
 .hero{padding-top:8px}
 .eyebrow{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.3px;margin-bottom:8px}
 h1{font-size:30px;line-height:1.35;font-weight:900;letter-spacing:-.5px}
 h1 em{color:var(--red);font-style:normal}
-.lead{color:#D6D6DA;font-size:16px;margin-top:12px}
-.price-card{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.lead{color:#cbd5e1;font-size:16px;margin-top:12px}
+.price-card{margin-top:20px;background:var(--soft);border:1px solid var(--soft-line);border-radius:18px;padding:16px}
 .price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.price{font-size:34px;font-weight:900;color:var(--red)}
+.price{font-size:34px;font-weight:900;color:var(--txt)}
 .price small{font-size:14px;color:var(--mut);font-weight:600;margin-inline-start:6px}
 .pay{font-size:13px;color:var(--mut);text-align:end}
 .cta{
   display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-  background:var(--red);color:#fff;font-family:inherit;font-weight:900;font-size:17px;
-  border:0;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 10px 26px rgba(219,33,38,.28);
+  background:var(--btn);color:#fff;font-family:inherit;font-weight:900;font-size:17px;
+  border:0;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 10px 26px rgba(4,120,87,.28);
 }
-.cta:active{background:var(--red-dark);transform:translateY(1px)}
+.cta:active{background:var(--btn-dark);transform:translateY(1px)}
 .under{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.8}
 .ghost{
   display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;
-  background:transparent;border:1px solid var(--line);border-radius:14px;color:#E4E4E8;
+  background:transparent;border:1px solid var(--line);border-radius:14px;color:#e2e8f0;
   font-family:inherit;font-weight:700;font-size:14px;padding:12px;
 }
 .ghost:active{background:var(--card2)}
@@ -76,41 +77,42 @@ h1 em{color:var(--red);font-style:normal}
 /* blocks */
 .block{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .block h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:9px}
-.block h3 i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px rgba(219,33,38,.7);flex:none}
-.block p{font-size:14.5px;color:#D6D6DA;margin-top:8px}
+.block h3 i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px rgba(52,211,153,.7);flex:none}
+.block p{font-size:14.5px;color:#cbd5e1;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-.chips span{font-size:12.5px;color:#D9D9DE;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.chips span{font-size:12.5px;color:#dbe3ec;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 /* steps */
 .steps{counter-reset:s;list-style:none}
 .steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(55,55,60,.6)}
 .steps li:last-child{border-bottom:0}
-.steps li em{counter-increment:s;font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps li em{counter-increment:s;font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--btn);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
 .steps li em::before{content:counter(s)}
-.steps li div{font-size:15px;color:#E4E4E8}
+.steps li div{font-size:15px;color:#e2e8f0}
 .steps li small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .paybox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.paybox .n{color:var(--txt)}
 .payline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(55,55,60,.6)}
 .payline:last-child{border-bottom:0}
 .payline b{font-size:14px;font-weight:800}
 .payline .n{font-weight:900;font-size:16px;letter-spacing:.4px}
 /* faq */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:9px}
-details[open]{border-color:#4A4A50}
+details[open]{border-color:rgba(255,255,255,.24)}
 summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--red);font-size:20px;font-weight:900;line-height:1}
 details[open] summary::after{content:"−"}
-details p{color:#CFCFD4;font-size:14px;margin-top:9px}
+details p{color:#cbd5e1;font-size:14px;margin-top:9px}
 /* final cta */
-.final{background:linear-gradient(180deg,#2A0E10 0%,#1A1A1B 100%);border:1px solid #4A1A1C;border-radius:20px;padding:20px;text-align:center}
+.final{background:linear-gradient(180deg,rgba(52,211,153,.10) 0%,#020617 100%);border:1px solid var(--soft-line);border-radius:20px;padding:20px;text-align:center}
 .final h2{margin-bottom:6px}
 .final p{color:var(--mut);font-size:14px;margin-bottom:4px}
 /* footer */
 footer{border-top:1px solid var(--line);margin-top:22px;padding:20px 0 8px;color:var(--mut);font-size:12.5px}
-footer .disc{color:#9A9AA2;line-height:1.9}
-footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
+footer .disc{color:#94a3b8;line-height:1.9}
+footer .sig{margin-top:12px;font-size:12px;color:#64748b}
 /* sticky bar */
-.sticky{position:fixed;inset-inline:0;bottom:0;background:rgba(26,26,27,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.sticky{position:fixed;inset-inline:0;bottom:0;background:rgba(2,6,23,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
 .sticky .row{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .sticky .p{font-weight:900;font-size:17px;flex:none}
 .sticky .p small{display:block;font-size:11px;color:var(--mut);font-weight:600}
@@ -142,6 +144,7 @@ footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
       <a class="cta" data-wa href="#" data-i18n="cta">اطلب دلوقتي</a>
       <p class="under" data-i18n="under1">دفعة واحدة، مفيش اشتراك شهري. وتجرّب 10 عمليات بيع قبل ما تدفع.</p>
       <p class="under" data-i18n="under2">بتحوّل المبلغ، وتبعت صورة الإيصال على واتساب، ويوصلك كود التفعيل.</p>
+      <p class="under" data-i18n="installLine">وبيتثبت على الموبايل والكمبيوتر كتطبيق، ويفتح من غير متصفح.</p>
       <a class="ghost" href="index.html" data-i18n="ghostTry">افتح البرنامج وجرّبه الأول</a>
     </div>
 
@@ -213,7 +216,7 @@ footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
   <section id="faq">
     <h2 data-i18n="faqTitle">أسئلة شائعة</h2>
     <p class="sub" data-i18n="faqSub">4 أسئلة بتتكرر.</p>
-    <details><summary data-i18n="q1">محتاج أنزّله من المتجر؟</summary><p data-i18n="a1">لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تضيفه على شاشة موبايلك زي أي تطبيق. مفيش تحميل ولا تحديثات تعملها بإيدك.</p></details>
+    <details><summary data-i18n="q1">محتاج أنزّله من المتجر؟</summary><p data-i18n="a1">لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تثبته كتطبيق على شاشتك في الاتنين ويفتح من غير متصفح. مفيش متجر ولا تحديثات تعملها بإيدك.</p></details>
     <details><summary data-i18n="q2">بياناتي بتتخزن فين؟</summary><p data-i18n="a2">على جهازك إنت. مفيش حساب ولا تسجيل، ومفيش حد بيشوف منتجاتك ومبيعاتك. الكود بس هو اللي بيتأكد منه على السيرفر وقت التفعيل. ولو عايز نسخة احتياطية، صدّر CSV من شاشة التقارير.</p></details>
     <details><summary data-i18n="q3">إزاي التفعيل، ولو غيّرت الموبايل؟</summary><p data-i18n="a3">الكود بيوصلك على واتساب بعد الإيصال، وبتدخله في البرنامج مرة واحدة وبيفتح مبيعات غير محدودة. لو مسحت بيانات المتصفح أو غيّرت الجهاز، كلّمنا على واتساب ونفعّلهولك تاني.</p></details>
     <details><summary data-i18n="q4">ملف Excel بيشتغل إزاي؟</summary><p data-i18n="a4">ملف واحد عربي/إنجليزي بنفس حسابات البرنامج، بتوصلك مع الشراء وتنزّله من صفحة الشراء ومن جوه البرنامج، وبيشتغل من غير إنترنت.</p></details>
@@ -223,7 +226,7 @@ footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
     <div class="final">
       <h2 data-i18n="finalTitle">ابدأ تحسب مكسبك صح</h2>
       <p data-i18n="finalSub">سعر واحد، دفعة واحدة، من غير تجديد تلقائي.</p>
-      <div style="margin:14px 0 6px;padding:14px;border-radius:16px;border:1px solid rgba(219,33,38,.5);background:rgba(219,33,38,.08);text-align:start">
+      <div style="margin:14px 0 6px;padding:14px;border-radius:16px;border:1px solid var(--soft-line);background:var(--soft);text-align:start">
         <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:6px" data-i18n="finalPriceLbl">السعر</div>
         <div style="font-size:22px;font-weight:900"><span class="num" data-price></span> <span data-i18n="currency3">جنيه</span></div>
       </div>
@@ -270,6 +273,7 @@ footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
     cta:        ['اطلب دلوقتي', 'Order now'],
     under1:     ['دفعة واحدة، مفيش اشتراك شهري. وتجرّب 10 عمليات بيع قبل ما تدفع.', 'One payment, no monthly subscription. Try 10 sales before you pay.'],
     under2:     ['بتحوّل المبلغ، وتبعت صورة الإيصال على واتساب، ويوصلك كود التفعيل.', 'Transfer the amount, send the receipt on WhatsApp, and your activation code comes back.'],
+    installLine: ['وبيتثبت على الموبايل والكمبيوتر كتطبيق، ويفتح من غير متصفح.', 'Installs on your phone and computer as an app, and opens without a browser.'],
     ghostTry:   ['افتح البرنامج وجرّبه الأول', 'Open the app and try it first'],
     shotsTitle: ['من جوه البرنامج', 'Inside the app'],
     shotsSub:   ['صور حقيقية من التطبيق. اسحب على الجنب تشوف الباقي.', 'Real screenshots from the app. Swipe to see the rest.'],
@@ -315,8 +319,8 @@ footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
     faqTitle:   ['أسئلة شائعة', 'Common questions'],
     faqSub:     ['4 أسئلة بتتكرر.', 'Four that come up most.'],
     q1:         ['محتاج أنزّله من المتجر؟', 'Do I need to install it from a store?'],
-    a1:         ['لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تضيفه على شاشة موبايلك زي أي تطبيق. مفيش تحميل ولا تحديثات تعملها بإيدك.',
-                 'No. It opens in the browser on phone and desktop, and you can add it to your phone\u2019s home screen like any app. Nothing to download, and no updates to run yourself.'],
+    a1:         ['لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تثبته كتطبيق على شاشتك في الاتنين ويفتح من غير متصفح. مفيش متجر ولا تحديثات تعملها بإيدك.',
+                 'No. It opens in the browser on phone and desktop, and you can install it as an app on either and open it without a browser. No store, and no updates to run yourself.'],
     q2:         ['بياناتي بتتخزن فين؟', 'Where is my data stored?'],
     a2:         ['على جهازك إنت. مفيش حساب ولا تسجيل، ومفيش حد بيشوف منتجاتك ومبيعاتك. الكود بس هو اللي بيتأكد منه على السيرفر وقت التفعيل. ولو عايز نسخة احتياطية، صدّر CSV من شاشة التقارير.',
                  'On your own device. No account, no signup, and nobody sees your products or sales. Only the activation code is checked on the server. If you want a backup, export CSV from the reports screen.'],
