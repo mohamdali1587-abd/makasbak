@@ -442,6 +442,24 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
   .btn { padding: .55rem .7rem; font-size: .8rem; }
 }
 
+
+/* phone header: brand on its own row, controls below, nothing clipped */
+@media (max-width: 639px) {
+  .header-inner { flex-wrap: wrap; row-gap: .5rem; padding: .6rem .8rem; }
+  .brand { flex: 1 1 100%; }
+  .brand-title { font-size: 1rem; overflow: visible; text-overflow: clip; }
+  .brand-title span { display: none; }
+  .header-actions { flex: 1 1 100%; justify-content: space-between; gap: .4rem; }
+  .header-actions .btn, .header-actions .trial-pill { flex: 0 1 auto; justify-content: center; }
+}
+/* mid widths: let the bar wrap instead of clipping the name */
+@media (min-width: 640px) and (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; row-gap: .5rem; }
+  .brand { flex: 1 1 auto; }
+  .brand-title { overflow: visible; text-overflow: clip; }
+  .header-actions { flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; }
+}
+
 /* install card */
 [hidden]{display:none !important}
 .install-hint{margin:.5rem 0 0;font-size:11px;line-height:1.7;color:var(--muted,#64748b)}

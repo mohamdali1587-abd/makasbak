@@ -1,11 +1,11 @@
 /* MAKASBAK service worker — app shell cached so the app opens offline.
    Bump VERSION when the shell changes; the new worker drops the old cache. */
-var VERSION = 'makasbak-v1';
+var VERSION = 'makasbak-v2';
 
 var SHELL = [
   './',
   './index.html',
-  './styles.css?v=6',
+  './styles.css?v=7',
   './app.js?v=7',
   './install.js',
   './manifest.webmanifest',
