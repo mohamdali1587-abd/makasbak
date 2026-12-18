@@ -539,8 +539,9 @@
       '</div>' + (actionHtml || '') + '</div>';
   }
 
-  function statCard(label, value, sub, iconName, tone) {
-    return '<div class="stat"><div class="stat-top">' +
+  function statCard(label, value, sub, iconName, tone, goto) {
+    var attrs = goto ? ' data-goto="' + goto + '" role="button" tabindex="0"' : '';
+    return '<div class="stat' + (goto ? ' is-link' : '') + '"' + attrs + '><div class="stat-top">' +
       '<span class="stat-label">' + esc(label) + '</span>' +
       '<span class="stat-icon tone-' + (tone || 'green') + '">' + icon(iconName || 'trending', 18) + '</span>' +
       '</div><div class="stat-value">' + esc(value) + '</div>' +
@@ -568,9 +569,9 @@
         '</tr></thead><tbody>' +
         recent.map(function (s) {
           return '<tr><td class="cell-strong">' + esc(s.productName) + '</td>' +
-            '<td class="cell-muted">' + esc(s.date) + '</td>' +
+            '<td class="cell-muted nowrap">' + esc(s.date) + '</td>' +
             '<td>' + esc(s.qty) + '</td>' +
-            '<td class="text-end profit">' + esc(money(saleProfit(s))) + '</td></tr>';
+            '<td class="text-end profit nowrap">' + esc(money(saleProfit(s))) + '</td></tr>';
         }).join('') + '</tbody></table></div>'
       : emptyState(L('لا توجد مبيعات بعد. سجّل أول عملية بيع.', 'No sales yet. Add your first sale.'));
 
@@ -598,10 +599,10 @@
     ) +
     firstRun +
     '<div class="grid grid-4">' +
-      statCard(L('إجمالي المبيعات', 'Total revenue'), money(m.revenue), L('قيمة المنتجات المباعة', 'Value of items sold'), 'trending', 'blue') +
-      statCard(L('الربح قبل المصروفات العامة', 'Gross contribution'), money(m.gross), L('بعد التكاليف المباشرة للبيع', 'After direct sale costs'), 'arrowUp', 'green') +
-      statCard(L('المصروفات العامة', 'Operating expenses'), money(m.expenses), L('المصروفات المسجلة', 'Recorded expenses'), 'wallet', 'amber') +
-      statCard(L('صافي الربح التقديري', 'Estimated net profit'), money(m.net), L('قبل الضرائب والتكاليف غير المسجلة', 'Before taxes and unrecorded costs'), 'dollar', m.net >= 0 ? 'green' : 'red') +
+      statCard(L('إجمالي المبيعات', 'Total revenue'), money(m.revenue), L('قيمة المنتجات المباعة', 'Value of items sold'), 'trending', 'blue', 'sales') +
+      statCard(L('الربح قبل المصروفات العامة', 'Gross contribution'), money(m.gross), L('بعد التكاليف المباشرة للبيع', 'After direct sale costs'), 'arrowUp', 'green', 'sales') +
+      statCard(L('المصروفات العامة', 'Operating expenses'), money(m.expenses), L('المصروفات المسجلة', 'Recorded expenses'), 'wallet', 'amber', 'expenses') +
+      statCard(L('صافي الربح التقديري', 'Estimated net profit'), money(m.net), L('قبل الضرائب والتكاليف غير المسجلة', 'Before taxes and unrecorded costs'), 'dollar', m.net >= 0 ? 'green' : 'red', 'reports') +
     '</div>' +
     '<div class="dash-split" style="margin-top:1.25rem">' +
       '<section class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem">' +
@@ -823,20 +824,26 @@
       L('ملخص الأداء المالي بناءً على البيانات التي سجلتها.', 'Performance summary based on your recorded data.'),
       '<button class="btn btn-outline btn-lg" type="button" data-export="1">' + icon('download', 16) + '<span>' + esc(L('تصدير CSV', 'Export CSV')) + '</span></button>'
     ) +
+    '<div class="quick-actions">' +
+      '<button class="btn btn-primary" type="button" data-quickadd="sale">' + icon('plus', 16) + '<span>' + esc(L('بيع جديد', 'New sale')) + '</span></button>' +
+      '<button class="btn btn-outline" type="button" data-quickadd="expense">' + icon('plus', 16) + '<span>' + esc(L('مصروف جديد', 'New expense')) + '</span></button>' +
+      '<button class="btn btn-outline" type="button" data-goto="products">' + icon('plus', 16) + '<span>' + esc(L('منتج جديد', 'New product')) + '</span></button>' +
+    '</div>' +
     '<div class="grid grid-3">' +
-      statCard(L('الإيرادات', 'Revenue'), money(m.revenue), L('إجمالي قيمة المبيعات', 'Total sales value'), 'trending', 'blue') +
-      statCard(L('تكلفة البضاعة المباعة', 'Cost of goods sold'), money(m.cogs), L('تكلفة الوحدات المباعة', 'Cost of the units sold'), 'package', 'green') +
-      statCard(L('تكاليف البيع المباشرة', 'Direct sale costs'), money(m.direct), L('شحن وتغليف وإعلان', 'Shipping, packaging, marketing'), 'receipt', 'amber') +
-      statCard(L('الربح بعد تكاليف البيع', 'Contribution profit'), money(m.gross), L('قبل المصروفات العامة', 'Before operating expenses'), 'arrowUp', 'green') +
-      statCard(L('المصروفات العامة', 'Operating expenses'), money(m.expenses), L('المصروفات المسجلة', 'Recorded expenses'), 'wallet', 'amber') +
+      statCard(L('الإيرادات', 'Revenue'), money(m.revenue), L('إجمالي قيمة المبيعات', 'Total sales value'), 'trending', 'blue', 'sales') +
+      statCard(L('تكلفة البضاعة المباعة', 'Cost of goods sold'), money(m.cogs), L('تكلفة الوحدات المباعة', 'Cost of the units sold'), 'package', 'green', 'products') +
+      statCard(L('تكاليف البيع المباشرة', 'Direct sale costs'), money(m.direct), L('شحن وتغليف وإعلان', 'Shipping, packaging, marketing'), 'receipt', 'amber', 'sales') +
+      statCard(L('الربح بعد تكاليف البيع', 'Contribution profit'), money(m.gross), L('قبل المصروفات العامة', 'Before operating expenses'), 'arrowUp', 'green', 'sales') +
+      statCard(L('المصروفات العامة', 'Operating expenses'), money(m.expenses), L('المصروفات المسجلة', 'Recorded expenses'), 'wallet', 'amber', 'expenses') +
       statCard(L('صافي الربح التقديري', 'Estimated net profit'), money(m.net), L('بعد المصروفات المسجلة', 'After recorded expenses'), 'dollar', m.net >= 0 ? 'green' : 'red') +
     '</div>' +
-    '<section class="card" style="margin-top:1rem"><h2>' + esc(L('مقارنة الإيرادات والمصروفات', 'Revenue vs expenses')) + '</h2>' +
+    '<section class="card is-link" data-goto="sales" role="button" tabindex="0" style="margin-top:1rem"><h2>' + esc(L('مقارنة الإيرادات والمصروفات', 'Revenue vs expenses')) + '</h2>' +
       '<div class="bars">' +
         bar(L('إجمالي الإيرادات', 'Total revenue'), m.revenue, 'bg-blue') +
         bar(L('المصروفات العامة', 'Operating expenses'), m.expenses, 'bg-amber') +
         bar(L('الربح بعد التكاليف المباشرة', 'Profit after direct costs'), m.gross, 'bg-em') +
       '</div>' +
+      '<p style="margin-top:.6rem;font-size:.72rem;color:#047857;font-weight:700">' + esc(L('اضغط لعرض المبيعات', 'Tap to see the sales')) + '</p>' +
     '</section>' +
     '<div class="note-warn">' + esc(L('ملاحظة محاسبية: هذه التقارير تقديرية وتعتمد على اكتمال البيانات المدخلة. لا تشمل الضرائب أو الديون أو الإهلاك أو المخزون الافتتاحي/الختامي ما لم تسجلها ضمن التكاليف. راجع محاسبًا عند إعداد الإقرارات أو القوائم الرسمية.', 'Accounting note: These reports are estimates based on entered data. Taxes, debt, depreciation and opening/closing inventory are excluded unless recorded. Consult an accountant for statutory statements or tax filings.')) + '</div>' +
     '<div class="card" style="margin-top:1rem"><h2>' + esc(L('ملف Excel المرفق', 'Excel kit included')) + '</h2>' +
@@ -854,6 +861,7 @@
   function render() {
     applyI18n();
     renderNav();
+    renderTabbar();
     renderTrial();
     var main = document.getElementById('main');
     main.innerHTML = PAGES[state.tab]() +
@@ -863,6 +871,173 @@
     bind();
   }
 
+
+  /* ---------------- bottom tabs + quick add ---------------- */
+  var TAB_ITEMS = [
+    ['dashboard', 'dashboard', ['الرئيسية', 'Home']],
+    ['sales', 'bag', ['المبيعات', 'Sales']],
+    ['expenses', 'wallet', ['المصروفات', 'Expenses']],
+    ['products', 'package', ['المنتجات', 'Products']],
+    ['reports', 'chart', ['التقارير', 'Reports']]
+  ];
+
+  function renderTabbar() {
+    var bar = document.getElementById('tabbar');
+    if (!bar) return;
+    bar.innerHTML = TAB_ITEMS.map(function (item) {
+      var active = state.tab === item[0];
+      return '<button type="button" data-tab="' + item[0] + '"' + (active ? ' aria-current="true"' : '') + '>' +
+        icon(item[1], 20) + '<span>' + esc(L(item[2][0], item[2][1])) + '</span></button>';
+    }).join('') +
+      '<button type="button" id="tab-more">' + icon('dashboard', 20) + '<span>' + esc(L('المزيد', 'More')) + '</span></button>';
+  }
+
+  function closeQuickAdd() {
+    var host = document.getElementById('quickadd');
+    var backdrop = document.getElementById('sheet-backdrop');
+    if (host) { host.hidden = true; host.innerHTML = ''; }
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function quickAddHtml(kind) {
+    var productOptions = state.products.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' — ' + esc(L('المتاح', 'available')) + ': ' + esc(fmt(p.stock)) + '</option>';
+    }).join('');
+    var cats = EXPENSE_CATS.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(L(c[0], c[1])) + '</option>'; }).join('');
+    var first = state.products[0];
+
+    var salePanel =
+      '<form id="qa-sale">' +
+        selectField(L('المنتج', 'Product'), 'name="productId"', productOptions) +
+        field(L('الكمية', 'Quantity'), 'name="qty" type="number" min="1" step="1" value="1" inputmode="numeric" required') +
+        field(L('سعر بيع الوحدة', 'Unit selling price'), 'name="unitPrice" type="number" step="any" min="0" value="' + esc(first ? first.price : '') + '" inputmode="decimal" required') +
+        '<details><summary>' + esc(L('تكاليف إضافية (اختياري)', 'Extra costs (optional)')) + '</summary>' +
+          '<div class="stack" style="margin-top:.5rem">' +
+            field(L('الشحن', 'Shipping'), 'name="shipping" type="number" step="any" min="0" value="0" inputmode="decimal"') +
+            field(L('التغليف', 'Packaging'), 'name="packaging" type="number" step="any" min="0" value="0" inputmode="decimal"') +
+            field(L('الإعلان', 'Marketing'), 'name="marketing" type="number" step="any" min="0" value="0" inputmode="decimal"') +
+            field(L('التاريخ', 'Date'), 'name="date" type="date" value="' + today() + '"') +
+          '</div>' +
+        '</details>' +
+        '<div class="qa-preview" id="qa-preview"></div>' +
+        '<button class="btn btn-primary qa-save" type="submit">' + icon('check', 16) + '<span>' + esc(L('سجّل البيع', 'Record the sale')) + '</span></button>' +
+      '</form>';
+
+    var expensePanel =
+      '<form id="qa-expense">' +
+        field(L('وصف المصروف', 'Expense description'), 'name="title" required') +
+        field(L('المبلغ (جنيه)', 'Amount (EGP)'), 'name="amount" type="number" step="any" min="0" inputmode="decimal" required') +
+        selectField(L('التصنيف', 'Category'), 'name="category"', cats) +
+        field(L('التاريخ', 'Date'), 'name="date" type="date" value="' + today() + '"') +
+        '<button class="btn btn-primary qa-save" type="submit">' + icon('check', 16) + '<span>' + esc(L('احفظ المصروف', 'Save the expense')) + '</span></button>' +
+      '</form>';
+
+    return '<div class="qa-head"><h2>' + esc(L('سجّل حركة', 'Record a movement')) + '</h2>' +
+        '<button class="qa-close" type="button" data-qa-close="1" aria-label="' + esc(L('إغلاق', 'Close')) + '">✕</button></div>' +
+      '<div class="seg">' +
+        '<button type="button" data-qa-kind="sale" aria-pressed="' + (kind === 'sale' ? 'true' : 'false') + '">' + esc(L('بيع', 'Sale')) + '</button>' +
+        '<button type="button" data-qa-kind="expense" aria-pressed="' + (kind === 'expense' ? 'true' : 'false') + '">' + esc(L('مصروف', 'Expense')) + '</button>' +
+      '</div>' +
+      '<div id="qa-panel">' + (kind === 'expense' ? expensePanel : salePanel) + '</div>';
+  }
+
+  function bindQuickAdd(kind) {
+    var host = document.getElementById('quickadd');
+    var panel = document.getElementById('qa-panel');
+
+    function updatePreview() {
+      var form = document.getElementById('qa-sale');
+      if (!form) return;
+      var product = state.products.filter(function (p) { return p.id === form.elements.productId.value; })[0];
+      var qty = num(form.elements.qty.value);
+      var price = num(form.elements.unitPrice.value);
+      var direct = num(form.elements.shipping.value) + num(form.elements.packaging.value) + num(form.elements.marketing.value);
+      var total = (price - (product ? num(product.cost) : 0)) * qty - direct;
+      var el = document.getElementById('qa-preview');
+      if (el) el.textContent = L('الربح التقديري: ' + money(total), 'Estimated profit: ' + money(total));
+    }
+
+    var sale = document.getElementById('qa-sale');
+    if (sale) {
+      sale.addEventListener('input', updatePreview);
+      sale.elements.productId.addEventListener('change', function () {
+        var p = state.products.filter(function (x) { return x.id === sale.elements.productId.value; })[0];
+        if (p) sale.elements.unitPrice.value = p.price;
+        updatePreview();
+      });
+      sale.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!canRecordSale()) { closeQuickAdd(); openActivation(); return; }
+        var product = state.products.filter(function (p) { return p.id === sale.elements.productId.value; })[0];
+        var qty = num(sale.elements.qty.value);
+        if (!product || qty <= 0) return;
+        state.sales.push({
+          id: uid(), productId: product.id, productName: product.name, qty: qty,
+          unitPrice: num(sale.elements.unitPrice.value), unitCost: num(product.cost),
+          shipping: num(sale.elements.shipping.value), packaging: num(sale.elements.packaging.value),
+          marketing: num(sale.elements.marketing.value), date: sale.elements.date.value || today()
+        });
+        state.products = state.products.map(function (p) {
+          return p.id === product.id ? Object.assign({}, p, { stock: Math.max(0, num(p.stock) - qty) }) : p;
+        });
+        trial.count = trial.count + 1;
+        saveTrial(); saveSales(); saveProducts(); state.demo = false; write(KEYS.demo, 'cleared');
+        closeQuickAdd(); render(); toast(L('تم تسجيل البيع', 'Sale recorded'));
+      });
+      updatePreview();
+    }
+
+    var expense = document.getElementById('qa-expense');
+    if (expense) {
+      expense.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var title = expense.elements.title.value.trim();
+        if (!title) return;
+        state.expenses.push({
+          id: uid(), title: title, category: expense.elements.category.value,
+          amount: num(expense.elements.amount.value), date: expense.elements.date.value || today()
+        });
+        saveExpenses(); state.demo = false; write(KEYS.demo, 'cleared');
+        closeQuickAdd(); render(); toast(L('تم حفظ المصروف', 'Expense saved'));
+      });
+    }
+
+    host.onclick = function (event) {
+      if (event.target.closest('[data-qa-close]')) { closeQuickAdd(); return; }
+      var kindBtn = event.target.closest('[data-qa-kind]');
+      if (kindBtn) {
+        var k = kindBtn.getAttribute('data-qa-kind');
+        host.innerHTML = quickAddHtml(k);
+        bindQuickAdd(k);
+      }
+    };
+  }
+
+  function openQuickAdd(kind) {
+    kind = kind || 'sale';
+    if (kind === 'sale' && !state.products.length) {
+      state.tab = 'products'; render();
+      toast(L('أضف منتجًا الأول وبعدها تسجّل البيع', 'Add a product first, then record the sale'));
+      return;
+    }
+    var host = document.getElementById('quickadd');
+    var backdrop = document.getElementById('sheet-backdrop');
+    if (!host) return;
+    host.innerHTML = quickAddHtml(kind);
+    host.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+    bindQuickAdd(kind);
+  }
+
+  function toggleSidebar(open) {
+    var side = document.querySelector('.sidebar');
+    var backdrop = document.getElementById('sheet-backdrop');
+    if (!side) return;
+    var next = open === undefined ? !side.classList.contains('open') : open;
+    side.classList.toggle('open', next);
+    if (backdrop) backdrop.hidden = !next;
+  }
+
   function bind() {
     /* navigation + delegated actions */
     document.getElementById('nav').onclick = function (event) {
@@ -870,10 +1045,38 @@
       if (!btn) return;
       state.tab = btn.getAttribute('data-tab');
       searchTerm = '';
+      toggleSidebar(false);
       render();
     };
 
+    var bar = document.getElementById('tabbar');
+    if (bar) {
+      bar.onclick = function (event) {
+        if (event.target.closest('#tab-more')) { toggleSidebar(true); return; }
+        var btn = event.target.closest('[data-tab]');
+        if (!btn) return;
+        state.tab = btn.getAttribute('data-tab');
+        searchTerm = '';
+        render();
+      };
+    }
+
+
+
+    var backdrop = document.getElementById('sheet-backdrop');
+    if (backdrop) backdrop.onclick = function () { toggleSidebar(false); closeQuickAdd(); };
+
+
+
+    var side = document.querySelector('.sidebar');
+    if (side) side.addEventListener('click', function (event) {
+      if (event.target.closest('[data-tab]')) toggleSidebar(false);
+    });
+
     document.getElementById('main').addEventListener('click', function (event) {
+      var qa = event.target.closest('[data-quickadd]');
+      if (qa) { openQuickAdd(qa.getAttribute('data-quickadd')); return; }
+
       var go = event.target.closest('[data-goto]');
       if (go) { state.tab = go.getAttribute('data-goto'); searchTerm = ''; render(); return; }
 

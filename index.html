@@ -33,7 +33,7 @@
         <button class="btn btn-outline hide-sm" id="export-btn" type="button">
           <i data-icon="download" data-size="16"></i><span data-i18n="export">تصدير البيانات</span>
         </button>
-        <button class="btn btn-outline" id="lang-btn" type="button">
+        <button class="btn btn-outline" id="lang-btn" type="button" aria-label="English / عربي">
           <i data-icon="globe" data-size="16"></i><span id="lang-label">EN</span>
         </button>
       </div>
@@ -74,6 +74,10 @@
 
     <main class="main" id="main" tabindex="-1"></main>
   </div>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <div class="quickadd" id="quickadd" hidden></div>
+  <nav class="tabbar" id="tabbar" aria-label="أقسام التطبيق"></nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js?v=8"></script>
