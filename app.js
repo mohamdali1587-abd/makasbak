@@ -19,6 +19,7 @@
     expenses: 'makasbak_expenses',
     lang: 'makasbak_lang',
     demo: 'makasbak_demo',
+    demoCleanup: 'makasbak_demo_cleanup',
     activation: 'makasbak_activation',
     salesCount: 'makasbak_sales_recorded',
     device: 'makasbak_device'
@@ -318,9 +319,9 @@
     excel: ['ملف Excel', 'Excel kit'],
     export: ['تصدير البيانات', 'Export data'],
     workspace: ['مساحة العمل', 'Workspace'],
-    demoTitle: ['نسخة تجريبية', 'Demo data'],
+    demoTitle: ['بياناتك', 'Your data'],
     demoText: ['بياناتك محفوظة على هذا الجهاز. صدّر نسخة احتياطية بانتظام.', 'Your data is saved on this device. Export a backup regularly.'],
-    demoReset: ['امسح البيانات التجريبية', 'Clear demo data'],
+    demoReset: ['امسح كل البيانات', 'Clear all data'],
     kitTitle: ['ملف Excel المرفق', 'Excel kit included'],
     kitText: ['نسخة إكسل عربي/إنجليزي بنفس الحسابات، تشتغل من غير إنترنت.', 'A bilingual Excel version with the same calculations, works offline.'],
     kitBtn: ['تحميل ملف Excel', 'Download the Excel kit'],
@@ -369,37 +370,73 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage full or blocked */ }
   }
 
-  function seedData() {
-    return {
-      products: [
-        { id: 'p1', name: L('منتج تجريبي', 'Sample product'), category: L('منتجات عامة', 'General'), cost: 150, price: 300, stock: 18 },
-        { id: 'p2', name: L('منتج تجريبي 2', 'Sample product 2'), category: L('إكسسوارات', 'Accessories'), cost: 80, price: 160, stock: 25 }
-      ],
-      sales: [
-        { id: 's1', productId: 'p1', productName: L('منتج تجريبي', 'Sample product'), qty: 2, unitPrice: 300, unitCost: 150, shipping: 30, packaging: 10, marketing: 20, date: today() }
-      ],
-      expenses: [
-        { id: 'e1', title: L('اشتراك إنترنت', 'Internet subscription'), category: L('إنترنت', 'Internet'), amount: 250, date: today() }
-      ]
-    };
+  /* One-time cleanup: the app used to open with two sample products, one sale
+     and one expense. Remove those rows only if they are still exactly the demo
+     values, so nothing a user edited or recorded is touched. */
+  var DEMO_PRODUCTS = [
+    { id: 'p1', names: ['منتج تجريبي', 'Sample product'], category: ['منتجات عامة', 'General'], cost: 150, price: 300, stock: 18 },
+    { id: 'p2', names: ['منتج تجريبي 2', 'Sample product 2'], category: ['إكسسوارات', 'Accessories'], cost: 80, price: 160, stock: 25 }
+  ];
+
+  function isDemoProduct(p) {
+    for (var i = 0; i < DEMO_PRODUCTS.length; i++) {
+      var d = DEMO_PRODUCTS[i];
+      if (p && p.id === d.id &&
+          d.names.indexOf(String(p.name)) !== -1 &&
+          d.category.indexOf(String(p.category)) !== -1 &&
+          num(p.cost) === d.cost && num(p.price) === d.price && num(p.stock) === d.stock) return true;
+    }
+    return false;
+  }
+
+  function isDemoSale(s) {
+    return !!s && s.id === 's1' && s.productId === 'p1' && num(s.qty) === 2 &&
+      num(s.unitPrice) === 300 && num(s.unitCost) === 150 &&
+      num(s.shipping) === 30 && num(s.packaging) === 10 && num(s.marketing) === 20;
+  }
+
+  function isDemoExpense(e) {
+    return !!e && e.id === 'e1' && num(e.amount) === 250 &&
+      ['اشتراك إنترنت', 'Internet subscription'].indexOf(String(e.title)) !== -1;
+  }
+
+  function cleanupDemoRows() {
+    try {
+      if (localStorage.getItem(KEYS.demoCleanup) === 'done') return;
+      var changed = false;
+      if (state.products.some(isDemoProduct)) {
+        state.products = state.products.filter(function (p) { return !isDemoProduct(p); });
+        saveProducts(); changed = true;
+      }
+      if (state.sales.some(isDemoSale)) {
+        state.sales = state.sales.filter(function (x) { return !isDemoSale(x); });
+        saveSales(); changed = true;
+      }
+      if (state.expenses.some(isDemoExpense)) {
+        state.expenses = state.expenses.filter(function (x) { return !isDemoExpense(x); });
+        saveExpenses(); changed = true;
+      }
+      localStorage.setItem(KEYS.demoCleanup, 'done');
+      if (changed) write(KEYS.demo, 'cleared');
+    } catch (e) { /* storage blocked */ }
   }
 
   function load() {
     state.lang = read(KEYS.lang, 'ar') === 'en' ? 'en' : 'ar';
     var seeded = read(KEYS.products, null);
     if (!seeded) {
-      var s = seedData();
-      write(KEYS.products, s.products);
-      write(KEYS.sales, s.sales);
-      write(KEYS.expenses, s.expenses);
-      try { localStorage.setItem(KEYS.demo, 'seeded'); } catch (e) {}
-      state.products = s.products; state.sales = s.sales; state.expenses = s.expenses; state.demo = true;
+      // Fresh device: start empty, nothing to look at but the user's own data.
+      write(KEYS.products, []);
+      write(KEYS.sales, []);
+      write(KEYS.expenses, []);
+      state.products = []; state.sales = []; state.expenses = []; state.demo = false;
     } else {
       state.products = seeded || [];
       state.sales = read(KEYS.sales, []);
       state.expenses = read(KEYS.expenses, []);
       state.demo = read(KEYS.demo, 'cleared') === 'seeded';
     }
+    cleanupDemoRows();
     loadTrial(state.sales.length, !seeded);
   }
 
@@ -537,12 +574,29 @@
         }).join('') + '</tbody></table></div>'
       : emptyState(L('لا توجد مبيعات بعد. سجّل أول عملية بيع.', 'No sales yet. Add your first sale.'));
 
+    var noProducts = !state.products.length;
+    var firstRun = noProducts
+      ? '<section class="card" id="first-run" style="margin-bottom:1.25rem;border:1px solid #a7f3d0;background:#f0fdf9">' +
+          '<div style="display:flex;gap:.9rem;align-items:flex-start">' +
+            '<span class="stat-icon tone-green" style="flex:none">' + icon('package', 18) + '</span>' +
+            '<div style="min-width:0">' +
+              '<h2>' + esc(L('ابدأ بإضافة أول منتج', 'Start by adding your first product')) + '</h2>' +
+              '<p style="margin-top:.35rem;font-size:.85rem;color:#475569">' + esc(L('البرنامج فاضي عشان تحط بياناتك إنت. ضيف منتج بتكلفته وسعر بيعه، وبعدها تقدر تسجل أول عملية بيع.', 'The app is empty so it holds only your data. Add a product with its cost and selling price, then record your first sale.')) + '</p>' +
+              '<button class="btn btn-primary" type="button" data-goto="products" style="margin-top:.8rem">' + icon('plus', 16) + '<span>' + esc(L('أضف منتج', 'Add a product')) + '</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      : '';
+
     return pageHead(
       'MAKASBAK OVERVIEW',
       L('ملخص مشروعك', 'Business overview'),
       L('صورة واضحة عن مبيعاتك وتكاليفك ومكسبك.', 'A clear view of sales, costs and profit.'),
-      '<button class="btn btn-primary btn-lg" type="button" data-goto="sales">' + icon('plus', 17) + '<span>' + esc(L('تسجيل عملية بيع', 'Add a sale')) + '</span></button>'
+      noProducts
+        ? '<button class="btn btn-primary btn-lg" type="button" data-goto="products">' + icon('plus', 17) + '<span>' + esc(L('أضف أول منتج', 'Add your first product')) + '</span></button>'
+        : '<button class="btn btn-primary btn-lg" type="button" data-goto="sales">' + icon('plus', 17) + '<span>' + esc(L('تسجيل عملية بيع', 'Add a sale')) + '</span></button>'
     ) +
+    firstRun +
     '<div class="grid grid-4">' +
       statCard(L('إجمالي المبيعات', 'Total revenue'), money(m.revenue), L('قيمة المنتجات المباعة', 'Value of items sold'), 'trending', 'blue') +
       statCard(L('الربح قبل المصروفات العامة', 'Gross contribution'), money(m.gross), L('بعد التكاليف المباشرة للبيع', 'After direct sale costs'), 'arrowUp', 'green') +
