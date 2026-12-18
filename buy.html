@@ -1,164 +1,382 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>اشترِ مكسبك | MAKASBAK</title>
-  <meta name="description" content="مكسبك — أداة عربية لحساب الربح الحقيقي للمشروعات الصغيرة. 149 جنيه، دفعة واحدة.">
-  <meta name="theme-color" content="#020617">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root{
-      --em:#34d399; --em-strong:#047857; --ink:#f8fafc; --muted:#94a3b8;
-      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:#020617;color:var(--ink);font-family:var(--font);line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:1024px;margin:0 auto;padding:2rem 1rem 3rem}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.5rem}
-    .logo{font-size:.8rem;font-weight:900;letter-spacing:.18em;color:var(--em)}
-    .badge{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.3rem .7rem;font-size:.72rem;color:#cbd5e1}
-    .grid{display:grid;gap:2rem}
-    .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.2em;color:var(--em)}
-    h1{margin:.9rem 0 0;font-size:2.1rem;line-height:1.2;font-weight:900}
-    h1 span{color:var(--em)}
-    .lead{margin-top:1.1rem;max-width:34rem;color:#cbd5e1}
-    .features{margin-top:1.75rem;display:grid;gap:.6rem}
-    .feature{display:flex;align-items:center;gap:.7rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:.75rem;padding:.7rem;font-size:.875rem}
-    .feature svg{flex:0 0 auto;color:var(--em)}
-    .pricebox{margin-top:1.75rem;border:1px solid rgba(52,211,153,.25);background:rgba(52,211,153,.06);border-radius:1rem;padding:1.25rem}
-    .pricebox .lbl{font-size:.85rem;color:#cbd5e1}
-    .pricebox .amount{margin-top:.25rem;font-size:2.2rem;font-weight:900}
-    .pricebox .amount span{font-size:1rem;color:var(--muted);font-weight:600}
-    .pricebox p{margin:.4rem 0 0;font-size:.75rem;color:var(--muted)}
-    .card{background:#fff;color:#0f172a;border-radius:1.25rem;padding:1.4rem;box-shadow:0 20px 45px rgba(0,0,0,.35)}
-    .card h2{margin:0;font-size:1.35rem;font-weight:900}
-    .card .sub{margin:.3rem 0 0;font-size:.85rem;color:#64748b}
-    .pay{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border:1px solid #e2e8f0;border-radius:.75rem;padding:.8rem;margin-top:.6rem}
-    .pay .name{display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:800}
-    .pay .num{margin-top:.2rem;font-size:1rem;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#0f172a}
-    .pay .num.placeholder{color:#b45309}
-    .copy{border:0;background:#f1f5f9;border-radius:.6rem;padding:.45rem .65rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit}
-    .copy[disabled]{opacity:.5;cursor:not-allowed}
-    .flag{margin-top:.5rem;border-radius:.75rem;background:#fffbeb;border:1px solid #fde68a;padding:.6rem .7rem;font-size:.72rem;line-height:1.7;color:#78350f}
-    .steps{margin:1.1rem 0 0;padding:0;list-style:none;display:grid;gap:.55rem}
-    .steps li{display:flex;gap:.6rem;font-size:.85rem;color:#334155}
-    .steps b{flex:0 0 1.35rem;height:1.35rem;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:#ecfdf5;color:#047857;font-size:.72rem}
-    .cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:1.1rem;border:0;border-radius:.75rem;background:#047857;color:#fff;padding:.95rem;font-size:.95rem;font-weight:800;cursor:pointer;font-family:inherit}
-    .cta:hover{background:#065f46}
-    .ghost{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.6rem;border:1px solid #e2e8f0;border-radius:.75rem;background:#fff;color:#0f172a;padding:.8rem;font-size:.85rem;font-weight:700}
-    .ghost:hover{background:#f8fafc}
-    .fine{margin:.9rem 0 0;font-size:.72rem;line-height:1.7;color:#94a3b8;text-align:center}
-    .back{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.5rem;font-size:.85rem;color:var(--em)}
-    .foot{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;font-size:.75rem;color:#64748b;display:flex;flex-direction:column;gap:.4rem}
-    .langbtn{background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:.6rem;color:#e2e8f0;padding:.35rem .7rem;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
-    .shots{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:2rem}
-    .shots h2{margin:.5rem 0 0;font-size:1.45rem;line-height:1.25;font-weight:900}
-    .shots-sub{margin:.5rem 0 0;max-width:36rem;font-size:.85rem;color:#94a3b8}
-    .shot-strip{margin-top:1.25rem;display:flex;gap:.85rem;overflow-x:auto;padding-bottom:.9rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-    .shot{margin:0;flex:0 0 auto;scroll-snap-align:start}
-    .shot img{display:block;height:360px;width:auto;border-radius:.85rem;border:1px solid rgba(255,255,255,.12);background:#0b1220;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-    .shot figcaption{margin-top:.5rem;font-size:.72rem;color:#94a3b8;text-align:center}
-    .shot-strip::-webkit-scrollbar{height:6px}
-    .shot-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}
-    .shots-note{margin:.4rem 0 0;font-size:.75rem;color:#64748b}
-    @media(min-width:900px){
-      .shot-strip{flex-wrap:wrap;overflow:visible;padding-bottom:0}
-      .shot img{height:430px}
-      .grid{grid-template-columns:1fr 420px;align-items:start}
-      h1{font-size:3rem}
-      .foot{flex-direction:row;justify-content:space-between}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكسبك — اعرف مكسبك الحقيقي، وقرّر بأرقام صح</title>
+<meta name="description" content="مكسبك: أداة عربية للمشروعات الصغيرة — منتجات ومخزون، مبيعات، مصروفات، حاسبة تسعير وتقارير. عربي وإنجليزي، بياناتك على جهازك، و149 جنيه دفعة واحدة.">
+<meta property="og:title" content="مكسبك — اعرف مكسبك الحقيقي">
+<meta property="og:description" content="منتجات ومخزون، مبيعات، مصروفات، حاسبة تسعير وتقارير. 149 جنيه دفعة واحدة، وتجربة 10 عمليات بيع.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1A1A1B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A1A1B; --card:#232326; --card2:#2B2B2F; --line:#37373C;
+  --red:#DB2126; --red-dark:#B4171B; --txt:#F4F4F5; --mut:#A2A2AA;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.75; padding-bottom:92px; overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+section{padding:30px 0}
+h2{font-size:22px;font-weight:900;letter-spacing:-.2px;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 4px;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(219,33,38,.55)}
+.top-right{display:flex;align-items:center;gap:8px;min-width:0}
+.top span.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand{flex:none}
+.langbtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:#E4E4E8;padding:3px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.langbtn:active{background:var(--card2)}
+/* hero */
+.hero{padding-top:8px}
+.eyebrow{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.3px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.35;font-weight:900;letter-spacing:-.5px}
+h1 em{color:var(--red);font-style:normal}
+.lead{color:#D6D6DA;font-size:16px;margin-top:12px}
+.price-card{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.price{font-size:34px;font-weight:900;color:var(--red)}
+.price small{font-size:14px;color:var(--mut);font-weight:600;margin-inline-start:6px}
+.pay{font-size:13px;color:var(--mut);text-align:end}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:var(--red);color:#fff;font-family:inherit;font-weight:900;font-size:17px;
+  border:0;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 10px 26px rgba(219,33,38,.28);
+}
+.cta:active{background:var(--red-dark);transform:translateY(1px)}
+.under{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.8}
+.ghost{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:9px;
+  background:transparent;border:1px solid var(--line);border-radius:14px;color:#E4E4E8;
+  font-family:inherit;font-weight:700;font-size:14px;padding:12px;
+}
+.ghost:active{background:var(--card2)}
+.hero-shot{margin-top:22px;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.hero-shot img{width:100%;max-height:400px;object-fit:cover;object-position:top}
+/* shots */
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot img{height:330px;width:auto;max-width:100%;object-fit:cover;object-position:top}
+.shot p{font-size:12.5px;color:var(--mut);padding:8px 10px 10px;text-align:center}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin-top:2px}
+/* blocks */
+.block{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.block h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:9px}
+.block h3 i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px rgba(219,33,38,.7);flex:none}
+.block p{font-size:14.5px;color:#D6D6DA;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chips span{font-size:12.5px;color:#D9D9DE;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+/* steps */
+.steps{counter-reset:s;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(55,55,60,.6)}
+.steps li:last-child{border-bottom:0}
+.steps li em{counter-increment:s;font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.steps li em::before{content:counter(s)}
+.steps li div{font-size:15px;color:#E4E4E8}
+.steps li small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.paybox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.payline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(55,55,60,.6)}
+.payline:last-child{border-bottom:0}
+.payline b{font-size:14px;font-weight:800}
+.payline .n{font-weight:900;font-size:16px;letter-spacing:.4px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:9px}
+details[open]{border-color:#4A4A50}
+summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:20px;font-weight:900;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:#CFCFD4;font-size:14px;margin-top:9px}
+/* final cta */
+.final{background:linear-gradient(180deg,#2A0E10 0%,#1A1A1B 100%);border:1px solid #4A1A1C;border-radius:20px;padding:20px;text-align:center}
+.final h2{margin-bottom:6px}
+.final p{color:var(--mut);font-size:14px;margin-bottom:4px}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:22px;padding:20px 0 8px;color:var(--mut);font-size:12.5px}
+footer .disc{color:#9A9AA2;line-height:1.9}
+footer .sig{margin-top:12px;font-size:12px;color:#6F6F78}
+/* sticky bar */
+.sticky{position:fixed;inset-inline:0;bottom:0;background:rgba(26,26,27,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.sticky .row{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.sticky .p{font-weight:900;font-size:17px;flex:none}
+.sticky .p small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.sticky .cta{margin:0;flex:1;padding:13px;font-size:15px;box-shadow:none}
+@media(min-width:560px){ h1{font-size:34px} body{padding-bottom:20px} .sticky{display:none} }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <a class="logo" href="index.html">MAKASBAK</a>
-      <div style="display:flex;align-items:center;gap:.5rem">
-        <span class="badge" data-i18n="badge">دفع يدوي · مراجعة بشرية</span>
-        <button class="langbtn" id="lang-btn" type="button">EN</button>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span> <span data-i18n="brand">مكسبك</span></div>
+    <div class="top-right">
+      <span class="tag" data-i18n="tag">بياناتك على جهازك</span>
+      <button class="langbtn" id="lang-btn" type="button" aria-label="Language">EN</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">مكسبك — للمشروعات الصغيرة</div>
+    <h1><span data-i18n="h1a">اعرف مكسبك الحقيقي،</span> <em data-i18n="h1b">وقرّر بأرقام صح</em></h1>
+    <p class="lead" data-i18n="lead">منتجاتك ومخزونك، مبيعاتك، مصروفاتك، حاسبة تسعير، وتقارير بالربح الحقيقي بعد كل التكاليف. عربي وإنجليزي، بيفتح من المتصفح على الموبايل والكمبيوتر، وبياناتك على جهازك.</p>
+
+    <div class="price-card">
+      <div class="price-row">
+        <div class="price"><span class="num" data-price></span><small data-i18n="currency">جنيه</small></div>
+        <div class="pay" data-i18n="pay">فودافون كاش أو إنستاباي</div>
       </div>
-    </header>
-
-    <div class="grid">
-      <section>
-        <p class="eyebrow" data-i18n="eyebrow">باقة المشروعات الصغيرة</p>
-        <h1><span data-i18n="h1a">اعرف مكسبك الحقيقي.</span><br><span data-i18n="h1b">وقرّر بأرقام صح.</span></h1>
-        <p class="lead" data-i18n="lead">أداة عربية بسيطة تتابع بيها المنتجات والمخزون والمبيعات والمصروفات، وتحسب سعر البيع والربح الحقيقي بعد كل التكاليف. تشتغل على الموبايل والكمبيوتر، وبياناتك محفوظة على جهازك.</p>
-
-        <div class="features" id="features"></div>
-
-        <div class="pricebox">
-          <div class="lbl" data-i18n="priceLbl">سعر الإطلاق</div>
-          <div class="amount">149 <span>EGP</span></div>
-          <p data-i18n="priceNote">دفعة واحدة. مفيش اشتراك شهري.</p>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="orderTitle">إتمام الشراء</h2>
-        <p class="sub" data-i18n="orderSub">حوّل المبلغ بالظبط، وبعدها ابعت الإيصال على واتساب.</p>
-
-        <div class="pay">
-          <div>
-            <div class="name" data-i18n="vodaName">فودافون كاش</div>
-            <div class="num placeholder" id="voda-num">01XXXXXXXXX</div>
-          </div>
-          <button class="copy" type="button" id="voda-copy" disabled data-i18n="copy">نسخ</button>
-        </div>
-
-        <div class="pay">
-          <div>
-            <div class="name" data-i18n="instaName">إنستاباي</div>
-            <div class="num placeholder" id="insta-num">name@instapay</div>
-          </div>
-          <button class="copy" type="button" id="insta-copy" disabled data-i18n="copy2">نسخ</button>
-        </div>
-
-        <div class="flag" data-i18n="flag">بيانات التحويل لسه بتتظبط. قبل ما تحوّل أي مبلغ، ابعتلنا على واتساب نتأكدلك من رقم المحفظة الصح في نفس اللحظة.</div>
-
-        <ol class="steps">
-          <li><b>1</b><span data-i18n="step1">حوّل 149 جنيه على فودافون كاش أو إنستاباي.</span></li>
-          <li><b>2</b><span data-i18n="step2">خد لقطة شاشة لإيصال التحويل.</span></li>
-          <li><b>3</b><span data-i18n="step3">ابعتها على واتساب ومعاها اسمك ورقمك.</span></li>
-        </ol>
-
-        <a class="cta" id="wa-btn" href="#" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-2.9-.6-2.26-1.02-3.7-3.4-3.81-3.56-.11-.16-.9-1.2-.9-2.29 0-1.09.57-1.63.77-1.85.2-.22.44-.28.59-.28.15 0 .3 0 .43.01.14.01.32-.05.5.38.18.43.63 1.53.68 1.64.05.11.09.24.02.38-.07.14-.13.23-.26.36-.13.13-.28.3-.4.4-.13.11-.27.23-.12.45.15.22.66 1.09 1.42 1.77.97.87 1.79 1.14 2.01 1.25.22.11.35.09.48-.05.13-.14.56-.65.71-.87.15-.22.3-.18.5-.11.2.07 1.29.61 1.51.72.22.11.37.16.42.25.05.09.05.53-.19 1.21Z"/></svg>
-          <span data-i18n="cta">كلّمنا على واتساب وأكمل الشراء</span>
-        </a>
-
-        <a class="ghost" href="assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx" download>
-          <span data-i18n="excelBtn">تحميل ملف Excel المرفق (نسخة مصححة)</span>
-        </a>
-
-        <p class="fine" data-i18n="fine">مفيش دفع أونلاين على الصفحة دي. التحويل يدوي، والتفعيل بيتم بعد مراجعة الإيصال.</p>
-        <a class="back" href="index.html"><span data-i18n="back">رجوع للتطبيق</span> ←</a>
-      </section>
+      <a class="cta" data-wa href="#" data-i18n="cta">اطلب دلوقتي</a>
+      <p class="under" data-i18n="under1">دفعة واحدة، مفيش اشتراك شهري. وتجرّب 10 عمليات بيع قبل ما تدفع.</p>
+      <p class="under" data-i18n="under2">بتحوّل المبلغ، وتبعت صورة الإيصال على واتساب، ويوصلك كود التفعيل.</p>
+      <a class="ghost" href="index.html" data-i18n="ghostTry">افتح البرنامج وجرّبه الأول</a>
     </div>
 
-    <section class="shots">
-      <p class="eyebrow" data-i18n="shotsEyebrow">من داخل البرنامج</p>
-      <h2 data-i18n="shotsTitle">شوف البرنامج نفسه، مش كلام عنه</h2>
-      <p class="shots-sub" data-i18n="shotsSub">صور حقيقية من التطبيق ببيانات مشروع تجاري: منتجات ومخزون، مبيعات، مصروفات، وحسابات الربح. اسحب لليسار تشوف الباقي.</p>
-      <div class="shot-strip">
-        <figure class="shot"><img src="assets/shots/01-dashboard.png" alt="لوحة تحكم مكسبك" loading="lazy" width="600" height="900"><figcaption data-i18n="shot1">الرئيسية</figcaption></figure>
-        <figure class="shot"><img src="assets/shots/02-products.png" alt="المنتجات والمخزون" loading="lazy" width="600" height="900"><figcaption data-i18n="shot2">المنتجات والمخزون</figcaption></figure>
-        <figure class="shot"><img src="assets/shots/03-sales.png" alt="تسجيل المبيعات" loading="lazy" width="600" height="900"><figcaption data-i18n="shot3">تسجيل المبيعات</figcaption></figure>
-        <figure class="shot"><img src="assets/shots/04-calculator.png" alt="حاسبة التسعير" loading="lazy" width="600" height="900"><figcaption data-i18n="shot4">حاسبة التسعير</figcaption></figure>
-        <figure class="shot"><img src="assets/shots/05-reports.png" alt="التقارير" loading="lazy" width="600" height="1200"><figcaption data-i18n="shot5">التقارير</figcaption></figure>
-        <figure class="shot"><img src="assets/shots/06-english.png" alt="النسخة الإنجليزية" loading="lazy" width="600" height="900"><figcaption data-i18n="shot6">النسخة الإنجليزية</figcaption></figure>
-      </div>
-      <p class="shots-note" data-i18n="shotsNote">التجربة 10 عمليات بيع كاملة. بعدها كود تفعيل واحد يفتح البرنامج على جهازك بلا حدود.</p>
-    </section>
+    <div class="hero-shot">
+      <img src="assets/shots/01-dashboard.png" alt="MAKASBAK dashboard" width="600" height="900">
+    </div>
+  </header>
 
-    <footer class="foot">
-      <span>© 2026 MAKASBAK</span>
-      <span data-i18n="footNote">أداة تنظيمية وليست برنامجًا محاسبيًا أو ضريبيًا معتمدًا.</span>
-    </footer>
+  <section id="shots">
+    <h2 data-i18n="shotsTitle">من جوه البرنامج</h2>
+    <p class="sub" data-i18n="shotsSub">صور حقيقية من التطبيق. اسحب على الجنب تشوف الباقي.</p>
+    <div class="shots">
+      <div class="shot"><img src="assets/shots/01-dashboard.png" alt="Dashboard" loading="lazy"><p data-i18n="shot1">الرئيسية: إيراد ومصروفات وصافي الربح</p></div>
+      <div class="shot"><img src="assets/shots/02-products.png" alt="Products and stock" loading="lazy"><p data-i18n="shot2">المنتجات: التكلفة وسعر البيع والكمية</p></div>
+      <div class="shot"><img src="assets/shots/03-sales.png" alt="Recording a sale" loading="lazy"><p data-i18n="shot3">تسجيل البيع والربح بيتحسب لوحده</p></div>
+      <div class="shot"><img src="assets/shots/04-calculator.png" alt="Pricing calculator" loading="lazy"><p data-i18n="shot4">حاسبة التسعير: السعر اللي يربّحك</p></div>
+      <div class="shot"><img src="assets/shots/05-reports.png" alt="Reports" loading="lazy"><p data-i18n="shot5">التقارير: الربح الحقيقي بعد المصروفات</p></div>
+      <div class="shot"><img src="assets/shots/06-english.png" alt="English view" loading="lazy"><p data-i18n="shot6">ونفس البرنامج بالإنجليزي</p></div>
+    </div>
+    <p class="hint" data-i18n="hint">6 شاشات من البرنامج نفسه</p>
+  </section>
+
+  <section id="what">
+    <h2 data-i18n="whatTitle">البرنامج بيعمل إيه</h2>
+    <p class="sub" data-i18n="whatSub">4 حاجات، وكل واحدة شاشتها جوه البرنامج.</p>
+
+    <div class="block">
+      <h3><i></i> <span data-i18n="b1t">1. منتجاتك ومخزونك</span></h3>
+      <p data-i18n="b1p">تحط تكلفة المنتج وسعر بيعه والكمية، والبرنامج يطلع لك ربح الوحدة وهامش الربح على طول. وكل بيع بيخصم من المخزون لوحده، فبتعرف إيه اللي قرّب يخلص.</p>
+    </div>
+
+    <div class="block">
+      <h3><i></i> <span data-i18n="b2t">2. مبيعاتك ومصروفاتك</span></h3>
+      <p data-i18n="b2p">تسجّل البيع في سطر واحد: المنتج، الكمية، السعر، والشحن والتغليف والإعلان لو عايز. والربح بيتحسب قبل ما تحفظ. والمصروفات العامة — إيجار، كهربا، شحن — مكانها لوحدها عشان تشوف الربح الحقيقي بعدها.</p>
+    </div>
+
+    <div class="block">
+      <h3><i></i> <span data-i18n="b3t">3. تسعير وتقارير</span></h3>
+      <p data-i18n="b3p">حاسبة التسعير بتاخد التكلفة والتغليف والشحن والإعلان والهامش اللي إنت عايزه، وتطلع لك سعر البيع المقترح. والتقارير بتجمع الإيراد وتكلفة البضاعة والمصروفات وتطلع صافي الربح، وتنزّله CSV لو حبيت.</p>
+    </div>
+
+    <div class="block">
+      <h3><i></i> <span data-i18n="b4t">4. تجربة 10 بيعات وكود تفعيل</span></h3>
+      <p data-i18n="b4p">من غير تسجيل ولا إيميل: تفتح البرنامج وتشتغل. بعد 10 عمليات بيع بيطلب كود التفعيل، والكود بيوصلك على واتساب بعد الإيصال، وبياناتك كلها بتفضل زي ما هي. ومعه ملف Excel بنفس الحسابات يشتغل من غير إنترنت.</p>
+      <div class="chips">
+        <span data-i18n="chip1">عربي وإنجليزي</span><span data-i18n="chip2">من غير تسجيل</span><span data-i18n="chip3">بياناتك على جهازك</span><span data-i18n="chip4">تصدير CSV</span><span data-i18n="chip5">ملف Excel مرفق</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-i18n="howTitle">إزاي تشتريه وتفعّله</h2>
+    <p class="sub" data-i18n="howSub">4 خطوات، وآخرها البرنامج مفتوح على جهازك.</p>
+
+    <div class="paybox" style="margin-bottom:12px">
+      <div class="payline"><b data-i18n="payVoda">فودافون كاش</b><span class="n num">01090799690</span></div>
+      <div class="payline"><b data-i18n="payInsta">إنستاباي</b><span class="n num">01090799690</span></div>
+      <div class="payline"><b data-i18n="payAmount">المبلغ</b><span class="n"><span class="num" data-price></span> <span data-i18n="currency2">جنيه</span></span></div>
+    </div>
+
+    <ol class="steps">
+      <li><em></em><div><span data-i18n-html="s1">حوّل <span class="num">149</span> جنيه على فودافون كاش أو إنستاباي على الرقم اللي فوق.</span><small data-i18n="s1s">بالظبط نفس المبلغ، عشان التفعيل يمشي بسرعة.</small></div></li>
+      <li><em></em><div><span data-i18n="s2">خد لقطة شاشة لإيصال التحويل.</span><small data-i18n="s2s">أو صورة رسالة التأكيد من المحفظة.</small></div></li>
+      <li><em></em><div><span data-i18n="s3">ابعتها على واتساب ومعاها اسمك ورقمك.</span><small><span data-i18n="s3s">على واتساب</span> <span class="num">01026666802</span></small></div></li>
+      <li><em></em><div><span data-i18n="s4">يوصلك كود التفعيل، تدخله في البرنامج مرة واحدة.</span><small data-i18n="s4s">وبعدها مبيعات غير محدودة على الجهاز ده.</small></div></li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faqTitle">أسئلة شائعة</h2>
+    <p class="sub" data-i18n="faqSub">4 أسئلة بتتكرر.</p>
+    <details><summary data-i18n="q1">محتاج أنزّله من المتجر؟</summary><p data-i18n="a1">لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تضيفه على شاشة موبايلك زي أي تطبيق. مفيش تحميل ولا تحديثات تعملها بإيدك.</p></details>
+    <details><summary data-i18n="q2">بياناتي بتتخزن فين؟</summary><p data-i18n="a2">على جهازك إنت. مفيش حساب ولا تسجيل، ومفيش حد بيشوف منتجاتك ومبيعاتك. الكود بس هو اللي بيتأكد منه على السيرفر وقت التفعيل. ولو عايز نسخة احتياطية، صدّر CSV من شاشة التقارير.</p></details>
+    <details><summary data-i18n="q3">إزاي التفعيل، ولو غيّرت الموبايل؟</summary><p data-i18n="a3">الكود بيوصلك على واتساب بعد الإيصال، وبتدخله في البرنامج مرة واحدة وبيفتح مبيعات غير محدودة. لو مسحت بيانات المتصفح أو غيّرت الجهاز، كلّمنا على واتساب ونفعّلهولك تاني.</p></details>
+    <details><summary data-i18n="q4">ملف Excel بيشتغل إزاي؟</summary><p data-i18n="a4">ملف واحد عربي/إنجليزي بنفس حسابات البرنامج، بتوصلك مع الشراء وتنزّله من صفحة الشراء ومن جوه البرنامج، وبيشتغل من غير إنترنت.</p></details>
+  </section>
+
+  <section id="buy">
+    <div class="final">
+      <h2 data-i18n="finalTitle">ابدأ تحسب مكسبك صح</h2>
+      <p data-i18n="finalSub">سعر واحد، دفعة واحدة، من غير تجديد تلقائي.</p>
+      <div style="margin:14px 0 6px;padding:14px;border-radius:16px;border:1px solid rgba(219,33,38,.5);background:rgba(219,33,38,.08);text-align:start">
+        <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:6px" data-i18n="finalPriceLbl">السعر</div>
+        <div style="font-size:22px;font-weight:900"><span class="num" data-price></span> <span data-i18n="currency3">جنيه</span></div>
+      </div>
+      <p style="font-size:13px;line-height:1.9;opacity:.8;margin:10px 0 0"><span data-i18n="finalPay1">الدفع فودافون كاش أو إنستاباي على</span> <b class="num" dir="ltr">01090799690</b> <span data-i18n="finalPay2">وبعد التحويل ابعت صورة الإيصال على واتساب.</span></p>
+      <a class="cta" data-wa href="#" data-i18n="cta">اطلب دلوقتي</a>
+      <a class="ghost" href="assets/MAKASBAK_Bilingual_MVP_Kit_fixed.xlsx" download data-i18n="excelBtn">تحميل ملف Excel المرفق</a>
+      <p class="under" data-i18n="finalUnder">التفعيل بيتم بعد مراجعة الإيصال. مفيش دفع أونلاين على الصفحة دي.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disc" data-i18n="footDisc">مكسبك أداة تنظيمية لصاحب المشروع، وليست برنامجًا محاسبيًا أو ضريبيًا معتمدًا. الأرقام مبنية على اللي إنت مسجّله.</p>
+    <p class="sig" data-i18n="footSig">مكسبك — MAKASBAK · 2026</p>
+  </footer>
+</div>
+
+<div class="sticky">
+  <div class="row">
+    <div class="p"><span class="num" data-price></span><small data-i18n="currency">جنيه</small></div>
+    <a class="cta" data-wa href="#" data-i18n="cta">اطلب دلوقتي</a>
   </div>
-  <script src="buy.js"></script>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var PRICE = '149';                 /* السعر، دفعة واحدة */
+  var WA    = '201026666802';        /* واتساب استلام الإيصال */
+  var MSG_AR = 'مرحبًا، عايز أشتري مكسبك بـ149 جنيه. اسمي: ... ورقم التحويل: ...';
+  var MSG_EN = 'Hello, I would like to buy MAKASBAK for 149 EGP. My name: ... Transfer reference: ...';
+
+  var I18N = {
+    brand:      ['مكسبك', 'MAKASBAK'],
+    tag:        ['بياناتك على جهازك', 'On your device'],
+    eyebrow:    ['مكسبك — للمشروعات الصغيرة', 'MAKASBAK — for small businesses'],
+    h1a:        ['اعرف مكسبك الحقيقي،', 'Know your real profit,'],
+    h1b:        ['وقرّر بأرقام صح', 'and decide on real numbers'],
+    lead:       ['منتجاتك ومخزونك، مبيعاتك، مصروفاتك، حاسبة تسعير، وتقارير بالربح الحقيقي بعد كل التكاليف. عربي وإنجليزي، بيفتح من المتصفح على الموبايل والكمبيوتر، وبياناتك على جهازك.',
+                 'Your products and stock, sales, expenses, a pricing calculator and reports with the real profit after every cost. Arabic and English, opens in the browser on phone and desktop, with your data on your own device.'],
+    currency:   ['جنيه', 'EGP'],
+    currency2:  ['جنيه', 'EGP'],
+    currency3:  ['جنيه', 'EGP'],
+    pay:        ['فودافون كاش أو إنستاباي', 'Vodafone Cash or InstaPay'],
+    cta:        ['اطلب دلوقتي', 'Order now'],
+    under1:     ['دفعة واحدة، مفيش اشتراك شهري. وتجرّب 10 عمليات بيع قبل ما تدفع.', 'One payment, no monthly subscription. Try 10 sales before you pay.'],
+    under2:     ['بتحوّل المبلغ، وتبعت صورة الإيصال على واتساب، ويوصلك كود التفعيل.', 'Transfer the amount, send the receipt on WhatsApp, and your activation code comes back.'],
+    ghostTry:   ['افتح البرنامج وجرّبه الأول', 'Open the app and try it first'],
+    shotsTitle: ['من جوه البرنامج', 'Inside the app'],
+    shotsSub:   ['صور حقيقية من التطبيق. اسحب على الجنب تشوف الباقي.', 'Real screenshots from the app. Swipe to see the rest.'],
+    shot1:      ['الرئيسية: إيراد ومصروفات وصافي الربح', 'Dashboard: revenue, expenses, net profit'],
+    shot2:      ['المنتجات: التكلفة وسعر البيع والكمية', 'Products: cost, selling price and stock'],
+    shot3:      ['تسجيل البيع والربح بيتحسب لوحده', 'Record a sale, profit worked out for you'],
+    shot4:      ['حاسبة التسعير: السعر اللي يربّحك', 'Pricing calculator: the price that pays you'],
+    shot5:      ['التقارير: الربح الحقيقي بعد المصروفات', 'Reports: real profit after expenses'],
+    shot6:      ['ونفس البرنامج بالإنجليزي', 'And the same app in English'],
+    hint:       ['6 شاشات من البرنامج نفسه', '6 screens from the app itself'],
+    whatTitle:  ['البرنامج بيعمل إيه', 'What it does'],
+    whatSub:    ['4 حاجات، وكل واحدة شاشتها جوه البرنامج.', 'Four things, each with its own screen.'],
+    b1t:        ['1. منتجاتك ومخزونك', '1. Your products and stock'],
+    b1p:        ['تحط تكلفة المنتج وسعر بيعه والكمية، والبرنامج يطلع لك ربح الوحدة وهامش الربح على طول. وكل بيع بيخصم من المخزون لوحده، فبتعرف إيه اللي قرّب يخلص.',
+                 'Enter the cost, the selling price and the quantity, and the app shows unit profit and margin right away. Every sale deducts from stock, so you know what is running low.'],
+    b2t:        ['2. مبيعاتك ومصروفاتك', '2. Your sales and expenses'],
+    b2p:        ['تسجّل البيع في سطر واحد: المنتج، الكمية، السعر، والشحن والتغليف والإعلان لو عايز. والربح بيتحسب قبل ما تحفظ. والمصروفات العامة — إيجار، كهربا، شحن — مكانها لوحدها عشان تشوف الربح الحقيقي بعدها.',
+                 'Record a sale in one line: product, quantity, price, plus shipping, packaging and marketing if you want. Profit is worked out before you save. General expenses — rent, electricity, shipping — sit on their own screen so you see the real profit after them.'],
+    b3t:        ['3. تسعير وتقارير', '3. Pricing and reports'],
+    b3p:        ['حاسبة التسعير بتاخد التكلفة والتغليف والشحن والإعلان والهامش اللي إنت عايزه، وتطلع لك سعر البيع المقترح. والتقارير بتجمع الإيراد وتكلفة البضاعة والمصروفات وتطلع صافي الربح، وتنزّله CSV لو حبيت.',
+                 'The pricing calculator takes cost, packaging, shipping, marketing and the margin you want, and gives you a suggested selling price. Reports add up revenue, cost of goods and expenses into net profit, and export to CSV.'],
+    b4t:        ['4. تجربة 10 بيعات وكود تفعيل', '4. 10-sale trial and an activation code'],
+    b4p:        ['من غير تسجيل ولا إيميل: تفتح البرنامج وتشتغل. بعد 10 عمليات بيع بيطلب كود التفعيل، والكود بيوصلك على واتساب بعد الإيصال، وبياناتك كلها بتفضل زي ما هي. ومعه ملف Excel بنفس الحسابات يشتغل من غير إنترنت.',
+                 'No signup, no email: open it and work. After 10 sales it asks for an activation code, which arrives on WhatsApp once the receipt is checked, and everything you entered stays as it is. It comes with an Excel file of the same calculations that works offline.'],
+    chip1:      ['عربي وإنجليزي', 'Arabic and English'],
+    chip2:      ['من غير تسجيل', 'No signup'],
+    chip3:      ['بياناتك على جهازك', 'Data on your device'],
+    chip4:      ['تصدير CSV', 'CSV export'],
+    chip5:      ['ملف Excel مرفق', 'Excel file included'],
+    howTitle:   ['إزاي تشتريه وتفعّله', 'How to buy and activate'],
+    howSub:     ['4 خطوات، وآخرها البرنامج مفتوح على جهازك.', 'Four steps, and the app is open on your device.'],
+    payVoda:    ['فودافون كاش', 'Vodafone Cash'],
+    payInsta:   ['إنستاباي', 'InstaPay'],
+    payAmount:  ['المبلغ', 'Amount'],
+    s1:         ['حوّل 149 جنيه على فودافون كاش أو إنستاباي على الرقم اللي فوق.', 'Transfer 149 EGP by Vodafone Cash or InstaPay to the number above.'],
+    s1s:        ['بالظبط نفس المبلغ، عشان التفعيل يمشي بسرعة.', 'Exactly the same amount, so activation goes quickly.'],
+    s2:         ['خد لقطة شاشة لإيصال التحويل.', 'Take a screenshot of the transfer receipt.'],
+    s2s:        ['أو صورة رسالة التأكيد من المحفظة.', 'Or a photo of the confirmation message.'],
+    s3:         ['ابعتها على واتساب ومعاها اسمك ورقمك.', 'Send it on WhatsApp with your name and number.'],
+    s3s:        ['على واتساب', 'WhatsApp'],
+    s4:         ['يوصلك كود التفعيل، تدخله في البرنامج مرة واحدة.', 'You get the activation code and enter it once in the app.'],
+    s4s:        ['وبعدها مبيعات غير محدودة على الجهاز ده.', 'After that, unlimited sales on this device.'],
+    faqTitle:   ['أسئلة شائعة', 'Common questions'],
+    faqSub:     ['4 أسئلة بتتكرر.', 'Four that come up most.'],
+    q1:         ['محتاج أنزّله من المتجر؟', 'Do I need to install it from a store?'],
+    a1:         ['لأ. البرنامج بيفتح من المتصفح على الموبايل والكمبيوتر، وتقدر تضيفه على شاشة موبايلك زي أي تطبيق. مفيش تحميل ولا تحديثات تعملها بإيدك.',
+                 'No. It opens in the browser on phone and desktop, and you can add it to your phone\u2019s home screen like any app. Nothing to download, and no updates to run yourself.'],
+    q2:         ['بياناتي بتتخزن فين؟', 'Where is my data stored?'],
+    a2:         ['على جهازك إنت. مفيش حساب ولا تسجيل، ومفيش حد بيشوف منتجاتك ومبيعاتك. الكود بس هو اللي بيتأكد منه على السيرفر وقت التفعيل. ولو عايز نسخة احتياطية، صدّر CSV من شاشة التقارير.',
+                 'On your own device. No account, no signup, and nobody sees your products or sales. Only the activation code is checked on the server. If you want a backup, export CSV from the reports screen.'],
+    q3:         ['إزاي التفعيل، ولو غيّرت الموبايل؟', 'How does activation work, and what if I change phone?'],
+    a3:         ['الكود بيوصلك على واتساب بعد الإيصال، وبتدخله في البرنامج مرة واحدة وبيفتح مبيعات غير محدودة. لو مسحت بيانات المتصفح أو غيّرت الجهاز، كلّمنا على واتساب ونفعّلهولك تاني.',
+                 'The code arrives on WhatsApp after the receipt and you enter it once; after that sales are unlimited. If you clear your browser data or change device, message us on WhatsApp and we will activate it again.'],
+    q4:         ['ملف Excel بيشتغل إزاي؟', 'How does the Excel file work?'],
+    a4:         ['ملف واحد عربي/إنجليزي بنفس حسابات البرنامج، بتوصلك مع الشراء وتنزّله من صفحة الشراء ومن جوه البرنامج، وبيشتغل من غير إنترنت.',
+                 'One Arabic/English file with the same calculations as the app. It comes with your purchase, downloads from this page and from inside the app, and works offline.'],
+    finalTitle: ['ابدأ تحسب مكسبك صح', 'Start counting your profit right'],
+    finalSub:   ['سعر واحد، دفعة واحدة، من غير تجديد تلقائي.', 'One price, one payment, no auto-renewal.'],
+    finalPriceLbl: ['السعر', 'Price'],
+    finalPay1:  ['الدفع فودافون كاش أو إنستاباي على', 'Pay by Vodafone Cash or InstaPay to'],
+    finalPay2:  ['وبعد التحويل ابعت صورة الإيصال على واتساب.', 'then send the receipt on WhatsApp.'],
+    excelBtn:   ['تحميل ملف Excel المرفق', 'Download the Excel kit'],
+    finalUnder: ['التفعيل بيتم بعد مراجعة الإيصال. مفيش دفع أونلاين على الصفحة دي.', 'Activation happens after we check the receipt. No online payment on this page.'],
+    footDisc:   ['مكسبك أداة تنظيمية لصاحب المشروع، وليست برنامجًا محاسبيًا أو ضريبيًا معتمدًا. الأرقام مبنية على اللي إنت مسجّله.',
+                 'MAKASBAK is a business organizer for the owner, not certified accounting or tax software. Figures are based on what you enter.'],
+    footSig:    ['مكسبك — MAKASBAK · 2026', 'MAKASBAK · 2026']
+  };
+
+  var lang = 'ar';
+
+  function t(key) {
+    var pair = I18N[key];
+    if (!pair) return null;
+    return lang === 'ar' ? pair[0] : pair[1];
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var v = t(el.getAttribute('data-i18n'));
+      if (v != null) el.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) {
+      var v = t(el.getAttribute('data-i18n-html'));
+      if (v != null) el.textContent = v;
+    });
+    document.getElementById('lang-btn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+    var msg = lang === 'ar' ? MSG_AR : MSG_EN;
+    var wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
+      a.href = wa; a.target = '_blank'; a.rel = 'noopener';
+    });
+    try { localStorage.setItem('makasbak_lang', lang); } catch (e) {}
+  }
+
+  var prices = document.querySelectorAll('[data-price]');
+  for (var i = 0; i < prices.length; i++) prices[i].textContent = PRICE;
+
+  try { lang = localStorage.getItem('makasbak_lang') === 'en' ? 'en' : 'ar'; } catch (e) {}
+  applyLang();
+
+  document.getElementById('lang-btn').addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    applyLang();
+  });
+})();
+</script>
 </body>
 </html>
