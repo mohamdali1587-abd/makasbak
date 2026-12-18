@@ -441,3 +441,7 @@ tbody tr:first-child td { border-top: 1px solid var(--line-soft); }
   .stat-value { font-size: 1.3rem; }
   .btn { padding: .55rem .7rem; font-size: .8rem; }
 }
+
+/* install card */
+[hidden]{display:none !important}
+.install-hint{margin:.5rem 0 0;font-size:11px;line-height:1.7;color:var(--muted,#64748b)}
